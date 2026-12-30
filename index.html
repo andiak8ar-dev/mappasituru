@@ -1,0 +1,3207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MAPPASITURU - Pembelajaran Bahasa Bugis & Aksara Lontara SD</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka, Nunito, dan Noto Sans Buginese untuk rendering Unicode Lontara -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+Buginese&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bugisOrange: '#F57C00',
+            bugisLight: '#FFB74D',
+            bugisSoft: '#FFF3E0',
+            bugisGold: '#FFC107',
+            bugisBrown: '#5D4037',
+          },
+          fontFamily: {
+            display: ['Fredoka', 'Nunito', 'sans-serif'],
+            body: ['Nunito', 'sans-serif'],
+            lontara: ['"Noto Sans Buginese"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Pengaturan Tipografi & Aksara Lontara (Ringan & Mulus untuk Scroll HP) */
+    html, body {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #FFF3E0;
+      color: #5D4037;
+      overflow-x: clip;
+    }
+
+    button, a, select, input, textarea {
+      touch-action: manipulation;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .lontara-text {
+      font-family: 'Noto Sans Buginese', sans-serif;
+      line-height: 1.8;
+      letter-spacing: 0.04em;
+    }
+
+    /* Latar Belakang Polos Lembut (Sangat Ringan di GPU HP) */
+    .sulapa-pattern {
+      background-color: #FFF3E0;
+    }
+
+    .tenun-border {
+      background: repeating-linear-gradient(
+        45deg,
+        #F57C00,
+        #F57C00 12px,
+        #FFC107 12px,
+        #FFC107 24px,
+        #5D4037 24px,
+        #5D4037 30px
+      );
+    }
+
+    /* Transisi Halaman Instan & Ringan */
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active {
+      display: block;
+    }
+
+    .btn-bounce {
+      transition: transform 0.1s ease;
+    }
+
+    .btn-bounce:active {
+      transform: scale(0.97);
+    }
+
+    /* Scrollbar Kustom Lembut */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFF3E0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #FFB74D;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F57C00;
+    }
+  </style>
+</head>
+<body class="sulapa-pattern min-h-screen flex flex-col">
+
+  <!-- Garis Ornamen Tenun Bugis Atas -->
+  <div class="tenun-border h-2 w-full"></div>
+
+  <!-- HEADER UTAMA APLIKASI -->
+  <header class="bg-white shadow-sm sticky top-0 z-40 border-b-2 border-orange-200">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <!-- Logo & Identitas -->
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="navigateTo('beranda')">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-[#F57C00] to-[#FFC107] flex items-center justify-center shadow-md text-white font-lontara text-2xl sm:text-3xl font-bold border-2 border-white">
+          ᨆ
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-lg sm:text-2xl font-bold text-[#F57C00] tracking-wide leading-none">MAPPASITURU</h1>
+            <span class="hidden md:inline-block bg-orange-100 text-[#F57C00] text-xs font-extrabold px-2 py-0.5 rounded-full">SD Kelas 3–4 (Fase B)</span>
+          </div>
+          <p class="text-[11px] sm:text-xs text-[#5D4037]/80 font-semibold line-clamp-1">Bahasa Bugis & Aksara Lontara</p>
+        </div>
+      </div>
+
+      <!-- Kontrol Audio Cepat & Tombol Menu -->
+      <div class="flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+        <!-- Pengaturan Kecepatan Suara Mini -->
+        <div class="flex items-center gap-1 sm:gap-1.5 bg-[#FFF3E0] px-2 sm:px-3 py-1.5 rounded-full border border-orange-200 text-[11px] sm:text-xs font-bold">
+          <span class="hidden sm:inline">🔊 Suara:</span>
+          <span class="sm:hidden">🔊</span>
+          <select id="globalSpeechRate" onchange="updateSpeechRate(this.value)" class="bg-transparent text-[#F57C00] font-extrabold focus:outline-none cursor-pointer">
+            <option value="0.7">Lambat</option>
+            <option value="0.9" selected>Normal</option>
+            <option value="1.15">Cepat</option>
+          </select>
+        </div>
+
+        <button onclick="navigateTo('beranda')" class="btn-bounce bg-[#FFF3E0] hover:bg-orange-200 text-[#5D4037] font-bold px-2.5 sm:px-3 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1.5 border border-orange-300">
+          <span>🏠</span>
+          <span class="hidden sm:inline">Beranda</span>
+        </button>
+
+        <button onclick="toggleDrawerMenu()" class="btn-bounce bg-[#F57C00] hover:bg-orange-600 text-white font-bold px-3 sm:px-3.5 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1.5 shadow">
+          <span>☰</span>
+          <span class="hidden xs:inline sm:inline">13 Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- DRAWER NAVIGASI 13 MENU (Dapat dibuka dari halaman mana saja) -->
+  <div id="navDrawerOverlay" onclick="toggleDrawerMenu()" class="fixed inset-0 bg-black/40 z-50 hidden transition-opacity"></div>
+  <aside id="navDrawer" class="fixed top-0 right-0 h-full w-80 max-w-[88vw] bg-white z-50 shadow-xl transform translate-x-full transition-transform duration-200 flex flex-col border-l-4 border-[#F57C00]">
+    <div class="p-4 bg-gradient-to-r from-[#F57C00] to-[#FFB74D] text-white flex items-center justify-between">
+      <div>
+        <h2 class="font-bold text-lg">Menu MAPPASITURU</h2>
+        <p class="text-xs text-orange-50">Pilih fitur pembelajaran</p>
+      </div>
+      <button onclick="toggleDrawerMenu()" class="w-9 h-9 rounded-full bg-white/20 hover:bg-white/30 flex items-center justify-center font-bold text-lg">✕</button>
+    </div>
+    <div id="drawerMenuList" class="p-3 overflow-y-auto flex-1 space-y-1.5">
+      <!-- Diisi otomatis via JS -->
+    </div>
+    <div class="p-3 bg-[#FFF3E0] border-t border-orange-200 text-center text-xs font-bold text-[#5D4037]">
+      Karya: Andi Akbar, S.Pd., Gr., M.Pd.
+    </div>
+  </aside>
+
+  <!-- TOAST / KOTAK PESAN NOTIFIKASI PENGGANTI ALERT() -->
+  <div id="toastBox" class="fixed bottom-5 left-1/2 transform -translate-x-1/2 z-50 hidden max-w-md w-[92vw]">
+    <div id="toastContent" class="bg-[#5D4037] text-white px-5 py-3.5 rounded-2xl shadow-xl border-2 border-[#FFC107] flex items-center gap-3 text-sm font-bold">
+      <span id="toastIcon" class="text-xl">✨</span>
+      <span id="toastMessage" class="flex-1">Pesan notifikasi</span>
+    </div>
+  </div>
+
+  <!-- KONTEN UTAMA APLIKASI -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 sm:py-8">
+
+    <!-- ========================================================= -->
+    <!-- 1. HALAMAN BERANDA (HOMEPAGE)                             -->
+    <!-- ========================================================= -->
+    <section id="page-beranda" class="page-section active space-y-8">
+      <!-- Hero Banner Utama -->
+      <div class="bg-gradient-to-br from-[#F57C00] via-[#FB8C00] to-[#FFB74D] rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden border-4 border-white">
+        <!-- Ornamen Sulapa Eppa Dekoratif -->
+        <svg class="absolute -right-10 -bottom-10 w-64 h-64 opacity-15 pointer-events-none" viewBox="0 0 100 100">
+          <polygon points="50,5 95,50 50,95 5,50" fill="none" stroke="#FFFFFF" stroke-width="6" />
+          <polygon points="50,20 80,50 50,80 20,50" fill="none" stroke="#FFC107" stroke-width="4" />
+        </svg>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center relative z-10">
+          <!-- Kolom Teks Hero -->
+          <div class="lg:col-span-7 space-y-4 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-xs px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold border border-white/30">
+              <span>🌺</span>
+              <span>Media Pembelajaran Bahasa Daerah SD Kelas 3–4 (Fase B)</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight drop-shadow-sm">
+              MAPPASITURU
+            </h1>
+            <p class="text-base sm:text-xl font-bold text-orange-50 leading-snug">
+              Media Aplikasi Pembelajaran Pengenalan Aksara Secara Interaktif melalui <span class="font-extrabold">Tulis, Ucap, Rangkai, dan Uji</span>
+            </p>
+
+            <div class="bg-white/95 text-[#5D4037] p-3.5 sm:p-4 rounded-2xl shadow-md border-l-8 border-[#FFC107]">
+              <p class="text-sm sm:text-base font-extrabold italic text-[#F57C00]">
+                "Mappasituru: Belajar Bahasa Bugis, Mengenal Lontara, dan Melestarikan Budaya."
+              </p>
+            </div>
+
+            <!-- Tombol Aksi Utama -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-2">
+              <button onclick="navigateTo('tema')" class="btn-bounce bg-[#FFC107] hover:bg-yellow-400 text-[#5D4037] font-extrabold text-base sm:text-lg px-7 py-3.5 rounded-2xl shadow-lg flex items-center gap-2.5 border-2 border-white">
+                <span>🚀</span>
+                <span>MULAI BELAJAR</span>
+              </button>
+              <button onclick="openTeacherLoginModal()" class="btn-bounce bg-[#5D4037] hover:bg-stone-800 text-white font-bold text-sm sm:text-base px-5 py-3.5 rounded-2xl shadow-md flex items-center gap-2 border-2 border-orange-200/40">
+                <span>👩‍🏫</span>
+                <span>MODE GURU</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Kolom Bingkai Foto Banner Utama / Ilustrasi Kartun Anak SD -->
+          <div class="lg:col-span-5">
+            <div class="bg-white p-3 rounded-3xl shadow-xl border-4 border-[#FFC107] relative">
+              <div id="heroBannerFrame" class="w-full aspect-video rounded-2xl overflow-hidden bg-[#FDF5E2] flex items-center justify-center relative">
+                <!-- Default Flayer Utama Pembelajaran MAPPASITURU -->
+                <div id="defaultHeroIllustration" class="w-full h-full relative">
+                  <img id="defaultHeroFileImg" src="logo.jpeg" alt="Flayer Utama Pembelajaran MAPPASITURU" class="w-full h-full object-cover relative z-10" onerror="this.style.display='none';" />
+                  <!-- Ilustrasi Flayer Utama Bawaan (Tampil otomatis saat file lokal tidak berada di folder preview) -->
+                  <svg id="fallbackHeroSvg" viewBox="0 0 640 360" class="w-full h-full absolute inset-0 z-0">
+                    <defs>
+                      <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#FDF6E7" />
+                        <stop offset="100%" stop-color="#FCE7C2" />
+                      </linearGradient>
+                      <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#D7E8DC" />
+                        <stop offset="100%" stop-color="#BFD9C8" />
+                      </linearGradient>
+                    </defs>
+                    <!-- Langit & Pantai Sulawesi Selatan -->
+                    <rect width="640" height="360" fill="url(#skyGrad)" />
+                    <path d="M260,185 Q450,175 640,185 L640,235 L260,235 Z" fill="url(#seaGrad)" />
+                    <path d="M0,230 Q220,210 440,225 T640,220 L640,360 L0,360 Z" fill="#F6D594" />
+                    <path d="M0,285 Q180,260 360,295 T640,280 L640,360 L0,360 Z" fill="#EBC074" />
+
+                    <!-- Kapal Pinisi Khas Bugis-Makassar -->
+                    <g transform="translate(365, 32)">
+                      <path d="M25,120 L115,120 L100,138 L38,138 Z" fill="#794422" stroke="#4E2A14" stroke-width="2" />
+                      <line x1="55" y1="25" x2="55" y2="120" stroke="#4E2A14" stroke-width="3" />
+                      <line x1="88" y1="35" x2="88" y2="120" stroke="#4E2A14" stroke-width="3" />
+                      <polygon points="53,28 20,112 53,112" fill="#F57C00" stroke="#5D4037" stroke-width="1.5" />
+                      <polygon points="57,32 86,112 57,112" fill="#FF9800" stroke="#5D4037" stroke-width="1.5" />
+                      <polygon points="90,40 122,112 90,112" fill="#FFB74D" stroke="#5D4037" stroke-width="1.5" />
+                    </g>
+
+                    <!-- Pohon Kelapa -->
+                    <g transform="translate(265, 95)">
+                      <path d="M22,95 Q16,55 24,18" fill="none" stroke="#8D5524" stroke-width="6" stroke-linecap="round" />
+                      <path d="M24,18 Q2,8 -8,28" fill="none" stroke="#388E3C" stroke-width="5" stroke-linecap="round" />
+                      <path d="M24,18 Q44,6 54,26" fill="none" stroke="#2E7D32" stroke-width="5" stroke-linecap="round" />
+                      <path d="M24,18 Q12,-2 -2,8" fill="none" stroke="#4CAF50" stroke-width="4" stroke-linecap="round" />
+                      <path d="M24,18 Q38,-2 48,10" fill="none" stroke="#4CAF50" stroke-width="4" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Judul Flayer Kiri Atas -->
+                    <text x="32" y="54" fill="#4E2A14" font-size="25" font-weight="900" font-family="'Fredoka', sans-serif">Ayo Belajar Aksara Lontara!</text>
+                    <rect x="32" y="65" width="275" height="22" rx="11" fill="#F57C00" />
+                    <text x="169" y="80" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">Mari Mengenal &amp; Melestarikan Budaya Sulawesi Selatan</text>
+
+                    <!-- Bingkai Ornamen Lontara MAPPASITURU -->
+                    <g transform="translate(24, 102)">
+                      <rect x="0" y="0" width="272" height="182" rx="26" fill="#5D2912" stroke="#F57C00" stroke-width="6" />
+                      <rect x="8" y="8" width="256" height="166" rx="20" fill="none" stroke="#FFC107" stroke-width="2.5" stroke-dasharray="6 4" />
+                      <text x="136" y="72" text-anchor="middle" fill="#FFC107" font-size="40" font-weight="bold" font-family="'Noto Sans Buginese', sans-serif">ᨆᨄᨔᨗᨈᨘᨑᨘ</text>
+                      <text x="136" y="114" text-anchor="middle" fill="#FFFFFF" font-size="27" font-weight="900" letter-spacing="1.5" font-family="'Fredoka', sans-serif">MAPPASITURU</text>
+                      <text x="136" y="135" text-anchor="middle" fill="#FFE0B2" font-size="8.5" font-weight="700">Media Aplikasi Pembelajaran Pengenalan Aksara</text>
+                      <text x="136" y="148" text-anchor="middle" fill="#FFE0B2" font-size="8.5" font-weight="700">Secara Interaktif melalui Tulis, Ucap, Rangkai, dan Uji</text>
+                    </g>
+
+                    <!-- Papan Tulis & Guru + Murid SD -->
+                    <g transform="translate(310, 150)">
+                      <!-- Papan Tulis Hijau -->
+                      <rect x="32" y="12" width="118" height="68" rx="6" fill="#2E5A44" stroke="#8D5524" stroke-width="4" />
+                      <text x="91" y="42" text-anchor="middle" fill="#FFFFFF" font-size="15" font-family="'Noto Sans Buginese', sans-serif">ᨆᨄᨔᨗᨈᨘᨑᨘ</text>
+                      <text x="91" y="64" text-anchor="middle" fill="#FFC107" font-size="13" font-family="'Noto Sans Buginese', sans-serif">ᨀ ᨁ ᨂ ᨃ</text>
+
+                      <!-- Figur Guru Berpeci & Batik -->
+                      <circle cx="18" cy="42" r="11" fill="#F4C29F" />
+                      <rect x="9" y="28" width="18" height="7" rx="2" fill="#212121" />
+                      <rect x="6" y="54" width="24" height="44" rx="6" fill="#8D5524" />
+                      <rect x="9" y="98" width="18" height="36" fill="#3E2723" />
+
+                      <!-- Figur Murid SD Berseragam Merah Putih -->
+                      <circle cx="52" cy="52" r="10" fill="#F4C29F" />
+                      <path d="M40,52 Q52,36 64,52 L66,68 L38,68 Z" fill="#FFFFFF" />
+                      <rect x="42" y="68" width="20" height="24" fill="#FFFFFF" />
+                      <polygon points="40,92 64,92 67,124 37,124" fill="#C62828" />
+
+                      <!-- Meja & Murid Duduk Belajar -->
+                      <rect x="115" y="96" width="85" height="8" rx="3" fill="#A1622B" />
+                      <rect x="122" y="104" width="6" height="32" fill="#794422" />
+                      <rect x="188" y="104" width="6" height="32" fill="#794422" />
+                      <circle cx="142" cy="66" r="10" fill="#F4C29F" />
+                      <rect x="131" y="77" width="22" height="20" rx="4" fill="#FFFFFF" />
+                      <circle cx="176" cy="66" r="10" fill="#F4C29F" />
+                      <path d="M164,66 Q176,50 188,66 L190,82 L162,82 Z" fill="#FFFFFF" />
+                    </g>
+                  </svg>
+                </div>
+                <img id="customHeroBannerImg" src="" alt="Foto Banner Utama MAPPASITURU" class="hidden w-full h-full object-cover relative z-20" />
+              </div>
+              <div class="mt-2.5 flex items-center justify-between px-1">
+                <span class="text-xs font-extrabold text-[#5D4037] flex items-center gap-1">
+                  <span>🖼️</span> Bingkai Utama Pembelajaran
+                </span>
+                <button onclick="openTeacherLoginModal()" class="text-xs font-bold text-[#F57C00] hover:underline">
+                  Ganti Foto (Mode Guru) →
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kartu Profil Pengembang Ringkas di Beranda -->
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-md border-2 border-orange-200 flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+          <div class="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl overflow-hidden border-4 border-[#FFB74D] bg-[#FFF3E0] flex-shrink-0 shadow">
+            <img id="homeDevPhoto" src="" alt="Foto Pengembang" class="hidden w-full h-full object-cover object-top" />
+            <div id="homeDevDefaultAvatar" class="w-full h-full relative bg-gradient-to-br from-[#F57C00] to-[#FFB74D]">
+              <img src="profil.png" alt="Andi Akbar, S.Pd., Gr., M.Pd." class="w-full h-full object-cover object-top" onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');" />
+              <div class="hidden w-full h-full flex flex-col items-center justify-center text-white">
+                <span class="text-3xl">👨‍🏫</span>
+                <span class="text-[10px] font-bold mt-0.5">Pengembang</span>
+              </div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <span class="inline-block bg-orange-100 text-[#F57C00] text-xs font-extrabold px-3 py-0.5 rounded-full">Pengembang Media Pembelajaran</span>
+            <h2 class="text-lg sm:text-xl font-bold text-[#5D4037]">Andi Akbar, S.Pd., Gr., M.Pd.</h2>
+            <p class="text-xs sm:text-sm text-[#5D4037]/80 font-semibold">
+              NIP. 198804252019031004 • SD Negeri 173 Matekko, Kab. Bulukumba, Sulawesi Selatan
+            </p>
+            <p class="text-xs font-bold text-[#F57C00]">📞 No. HP: 085255205042</p>
+          </div>
+        </div>
+        <div class="flex gap-2">
+          <button onclick="navigateTo('profil')" class="btn-bounce bg-[#FFF3E0] hover:bg-orange-200 text-[#5D4037] font-bold px-4 py-2.5 rounded-2xl text-xs sm:text-sm border border-orange-300">
+            Lihat Profil Lengkap →
+          </button>
+        </div>
+      </div>
+
+      <!-- Menu Navigasi Utama (13 Menu dalam Kartu Interaktif) -->
+      <div class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] flex items-center gap-2">
+              <span>🧭</span> Menu Navigasi Utama
+            </h2>
+            <p class="text-sm text-[#5D4037]/80 font-semibold">Pilih kegiatan belajarmu hari ini di MAPPASITURU!</p>
+          </div>
+          <div class="bg-white px-4 py-2 rounded-2xl border border-orange-200 text-xs sm:text-sm font-bold text-[#F57C00] shadow-xs">
+            Murid Aktif: <span id="homeStudentNameBadge" class="underline">Murid SD Hebat</span>
+          </div>
+        </div>
+
+        <div id="homeMenuGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+          <!-- Diisi otomatis via JavaScript untuk seluruh 13 menu -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 2. HALAMAN TEMA PEMBELAJARAN                              -->
+    <!-- ========================================================= -->
+    <section id="page-tema" class="page-section space-y-6">
+      <!-- Header Tema -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-orange-200">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <div class="lg:col-span-8 space-y-2.5">
+            <span class="bg-[#FFC107] text-[#5D4037] text-xs font-extrabold px-3 py-1 rounded-full">TEMA PEMBELAJARAN SD KELAS 3–4 (FASE B)</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037]">Kegiatan Sehari-hari di Rumah dan di Sekolah</h2>
+            <div class="flex flex-wrap items-center gap-3 bg-[#FFF3E0] p-3.5 rounded-2xl border border-orange-200">
+              <div>
+                <p class="text-xs font-bold text-[#F57C00]">Bahasa Bugis:</p>
+                <p class="text-lg sm:text-xl font-extrabold text-[#5D4037]">jama-jamang e’sso-e’sso</p>
+              </div>
+              <div class="h-8 w-0.5 bg-orange-300 hidden sm:block"></div>
+              <div>
+                <p class="text-xs font-bold text-[#F57C00]">Aksara Lontara:</p>
+                <p class="lontara-text text-2xl sm:text-3xl font-bold text-[#F57C00]">ᨍᨆ-ᨍᨆ ᨕᨛᨔᨚ-ᨕᨛᨔᨚ</p>
+              </div>
+              <button onclick="speakBugis('Jama-jamang Esso-esso')" class="btn-bounce ml-auto bg-[#F57C00] text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow">
+                <span>🔊</span> Dengarkan Tema
+              </button>
+            </div>
+            <p class="text-sm text-[#5D4037]/85">
+              Pelajari kosakata kegiatan sehari-hari di rumah dan di sekolah dalam Bahasa Bugis beserta penulisan Aksara Lontara yang tepat. Klik tombol suara untuk mendengar pelafalannya!
+            </p>
+            <div class="pt-1">
+              <button onclick="openTeacherVocabShortcut()" class="btn-bounce bg-[#5D4037] hover:bg-stone-800 text-[#FFC107] font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm inline-flex items-center gap-2 shadow-xs">
+                <span>✏️</span>
+                <span>Edit / Tambah Kosakata Tema (Mode Guru)</span>
+              </button>
+            </div>
+          </div>
+          <!-- Ilustrasi Kartun Anak SD Beraktivitas -->
+          <div class="lg:col-span-4 flex justify-center">
+            <div class="bg-[#FFF3E0] p-4 rounded-3xl border-2 border-[#FFB74D] w-full max-w-xs text-center">
+              <svg viewBox="0 0 220 140" class="w-full h-32">
+                <rect x="10" y="20" width="85" height="95" rx="12" fill="#FFFFFF" stroke="#F57C00" stroke-width="3"/>
+                <polygon points="52,5 5,30 100,30" fill="#F57C00"/>
+                <text x="52" y="65" text-anchor="middle" font-size="26">🏡</text>
+                <text x="52" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#5D4037">Di Rumah</text>
+
+                <rect x="125" y="20" width="85" height="95" rx="12" fill="#FFFFFF" stroke="#FFC107" stroke-width="3"/>
+                <polygon points="167,5 120,30 215,30" fill="#FFC107"/>
+                <text x="167" y="65" text-anchor="middle" font-size="26">🏫</text>
+                <text x="167" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#5D4037">Di Sekolah</text>
+              </svg>
+              <p class="text-xs font-extrabold text-[#5D4037] mt-1">12 Kosakata Aktivitas Harian</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keterangan Sintesis Audio -->
+      <div class="bg-amber-50 border border-amber-300 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-[#5D4037] flex items-center justify-between flex-wrap gap-2">
+        <span>ℹ️ <b>Info Audio:</b> Pelafalan menggunakan teknologi sintesis suara otomatis (Web Speech API) sebagai panduan belajar awal bagi murid.</span>
+        <div class="flex items-center gap-2">
+          <span class="font-bold">Kecepatan:</span>
+          <select onchange="updateSpeechRate(this.value)" class="bg-white border border-orange-300 rounded-lg px-2 py-1 text-xs font-bold">
+            <option value="0.7">Lambat</option>
+            <option value="0.9" selected>Normal</option>
+            <option value="1.15">Cepat</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Grid 12 Kosakata Tema -->
+      <div id="temaVocabGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Diisi otomatis via JS -->
+      </div>
+
+      <!-- Aktivitas Interaktif Tema: Kenali, Baca, dan Tulis Kosakata -->
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-[#FFB74D] space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-orange-100 pb-3">
+          <div>
+            <h3 class="text-xl font-bold text-[#F57C00]">🎯 Aktivitas Interaktif Tema: Kenali, Baca & Tulis</h3>
+            <p class="text-xs sm:text-sm text-[#5D4037]/80">Uji pemahamanmu dari 12 kosakata kegiatan sehari-hari di atas!</p>
+          </div>
+          <button onclick="nextTemaActivity()" class="btn-bounce bg-[#FFC107] text-[#5D4037] font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm shadow">
+            🔄 Soal Aktivitas Berikutnya
+          </button>
+        </div>
+
+        <div id="temaActivityBox" class="bg-[#FFF3E0] p-4 sm:p-6 rounded-2xl space-y-4">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 3. HALAMAN CAPAIAN DAN TUJUAN PEMBELAJARAN                -->
+    <!-- ========================================================= -->
+    <section id="page-cptp" class="page-section space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-orange-200 space-y-6">
+        <div class="border-b-2 border-orange-100 pb-4">
+          <span class="bg-orange-100 text-[#F57C00] text-xs font-extrabold px-3 py-1 rounded-full">KURIKULUM MUATAN LOKAL BAHASA DAERAH</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] mt-2">Capaian dan Tujuan Pembelajaran (CP & TP)</h2>
+        </div>
+
+        <!-- A. Capaian Pembelajaran -->
+        <div class="bg-gradient-to-r from-[#FFF3E0] to-amber-50 p-5 sm:p-6 rounded-3xl border-l-8 border-[#F57C00] shadow-xs space-y-2">
+          <h3 class="text-lg sm:text-xl font-bold text-[#F57C00] flex items-center gap-2">
+            <span>🏅</span> A. Capaian Pembelajaran (CP)
+          </h3>
+          <p class="text-sm sm:text-base text-[#5D4037] leading-relaxed font-semibold">
+            Di akhir fase ini, murid mampu memakai bahasa Bugis untuk berinteraksi dan bernalar sesuai tujuan dengan teman sebaya serta orang dewasa seputar hal menarik di lingkungannya. Murid bisa menangkap sekaligus menyampaikan isi bacaan informatif, mengenali tokoh dan amanat cerita narasi, berpendapat saat berdiskusi kelompok, menambah kosakata baru lewat kegiatan bahasa dan sastra, serta lancar membaca aksara Lontara.
+          </p>
+        </div>
+
+        <!-- B. Tujuan Pembelajaran -->
+        <div class="space-y-3">
+          <h3 class="text-lg sm:text-xl font-bold text-[#5D4037] flex items-center gap-2">
+            <span>🎯</span> B. Tujuan Pembelajaran (TP)
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="bg-white border-2 border-[#FFB74D] rounded-2xl p-5 shadow-xs space-y-2">
+              <span class="inline-block bg-[#F57C00] text-white text-xs font-extrabold px-3 py-1 rounded-full">Elemen Membaca dan Memirsa</span>
+              <p class="text-sm sm:text-base font-bold text-[#5D4037]">
+                Membaca lancar kata dan kalimat sederhana beraksara Lontara Bugis beserta tanda bunyinya (<span class="italic text-[#F57C00]">ana' sure'</span>).
+              </p>
+            </div>
+            <div class="bg-white border-2 border-[#FFC107] rounded-2xl p-5 shadow-xs space-y-2">
+              <span class="inline-block bg-[#FFC107] text-[#5D4037] text-xs font-extrabold px-3 py-1 rounded-full">Elemen Menulis</span>
+              <p class="text-sm sm:text-base font-bold text-[#5D4037]">
+                Menyalin dan menulis kalimat sederhana menggunakan aksara Lontara dan aksara Latin sesuai kaidah ejaan Bugis.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- C. Indikator Ketercapaian Tujuan Pembelajaran -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <h3 class="text-lg sm:text-xl font-bold text-[#5D4037] flex items-center gap-2">
+              <span>✅</span> C. Indikator Ketercapaian Tujuan Pembelajaran
+            </h3>
+            <span id="iktpCounterBadge" class="bg-green-100 text-green-800 text-xs font-extrabold px-3 py-1 rounded-full">
+              Tercapai: 0 / 7 Indikator
+            </span>
+          </div>
+          <p class="text-xs sm:text-sm text-[#5D4037]/80">Klik tanda centang pada setiap indikator setelah kamu menguasai materinya, atau selesaikan latihan & kuis untuk memperbarui progres!</p>
+
+          <div id="iktpListContainer" class="space-y-2.5">
+            <!-- Diisi otomatis via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 4. HALAMAN PROFIL PENGEMBANG                              -->
+    <!-- ========================================================= -->
+    <section id="page-profil" class="page-section space-y-6">
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-md border-2 border-orange-200">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
+          <!-- Foto Profil Pengembang -->
+          <div class="md:col-span-4 flex flex-col items-center text-center space-y-3">
+            <div class="w-44 h-52 sm:w-48 sm:h-56 rounded-3xl overflow-hidden border-4 border-[#F57C00] shadow-lg bg-[#E10600] flex items-center justify-center relative">
+              <img id="profilePageDevPhoto" src="" alt="Andi Akbar, S.Pd., Gr., M.Pd." class="hidden w-full h-full object-cover object-top relative z-20" />
+              <div id="profilePageDefaultAvatar" class="w-full h-full relative">
+                <img src="profil.png" alt="Andi Akbar, S.Pd., Gr., M.Pd." class="w-full h-full object-cover object-top relative z-10" onerror="this.style.display='none';" />
+                <!-- Ilustrasi Pasfoto Resmi Seragam ASN Pemda Bulukumba (Latar Merah) -->
+                <svg viewBox="0 0 120 145" class="w-full h-full absolute inset-0 z-0">
+                  <rect width="120" height="145" fill="#E10600" />
+                  <rect x="49" y="74" width="22" height="22" rx="6" fill="#E8B490" />
+                  <ellipse cx="60" cy="52" rx="23" ry="28" fill="#F1C2A0" />
+                  <path d="M37,48 Q37,20 60,20 Q83,20 83,48 Q81,33 60,33 Q39,33 37,48 Z" fill="#1C1C1C" />
+                  <path d="M45,45 Q50,42 55,45" fill="none" stroke="#1C1C1C" stroke-width="2" stroke-linecap="round" />
+                  <path d="M65,45 Q70,42 75,45" fill="none" stroke="#1C1C1C" stroke-width="2" stroke-linecap="round" />
+                  <circle cx="50" cy="49" r="2.3" fill="#1C1C1C" />
+                  <circle cx="70" cy="49" r="2.3" fill="#1C1C1C" />
+                  <path d="M60,49 L58,60 L62,60" fill="none" stroke="#C9926E" stroke-width="1.8" stroke-linecap="round" />
+                  <path d="M52,67 Q60,71 68,67" fill="none" stroke="#A86454" stroke-width="2" stroke-linecap="round" />
+                  <path d="M14,145 L20,104 Q36,92 60,94 Q84,92 100,104 L106,145 Z" fill="#9E7B2F" stroke="#7A5D1E" stroke-width="1.5" />
+                  <polygon points="47,93 60,112 52,115 41,97" fill="#B58E38" stroke="#7A5D1E" stroke-width="1" />
+                  <polygon points="73,93 60,112 68,115 79,97" fill="#B58E38" stroke="#7A5D1E" stroke-width="1" />
+                  <rect x="21" y="96" width="22" height="7" rx="2" transform="rotate(-14 21 96)" fill="#D7CCC8" stroke="#7A5D1E" stroke-width="1" />
+                  <rect x="77" y="91" width="22" height="7" rx="2" transform="rotate(14 77 91)" fill="#D7CCC8" stroke="#7A5D1E" stroke-width="1" />
+                  <rect x="29" y="122" width="22" height="6" rx="1" fill="#1A1A1A" stroke="#FFD54F" stroke-width="0.8" />
+                  <circle cx="78" cy="118" r="4" fill="#FFC107" />
+                </svg>
+              </div>
+            </div>
+            <button onclick="openTeacherLoginModal()" class="btn-bounce bg-[#FFF3E0] hover:bg-orange-200 text-[#F57C00] text-xs font-extrabold px-4 py-2 rounded-xl border border-orange-300">
+              📷 Ubah Foto via Mode Guru
+            </button>
+          </div>
+
+          <!-- Biodata Lengkap -->
+          <div class="md:col-span-8 space-y-4">
+            <div>
+              <span class="bg-[#FFC107] text-[#5D4037] text-xs font-extrabold px-3 py-1 rounded-full">PROFIL PENGEMBANG APLIKASI</span>
+              <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] mt-2">Andi Akbar, S.Pd., Gr., M.Pd.</h2>
+              <p class="text-sm font-bold text-[#F57C00]">Pendidik & Pengembang Media Pembelajaran Digital</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[#FFF3E0] p-4 rounded-2xl border border-orange-200 text-sm">
+              <div>
+                <p class="text-xs font-bold text-[#F57C00]">NIP</p>
+                <p class="font-extrabold text-[#5D4037]">198804252019031004</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-[#F57C00]">Instansi / Unit Kerja</p>
+                <p class="font-extrabold text-[#5D4037]">SD Negeri 173 Matekko</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-[#F57C00]">Kabupaten / Provinsi</p>
+                <p class="font-extrabold text-[#5D4037]">Kab. Bulukumba, Sulawesi Selatan</p>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-[#F57C00]">Kontak / No. HP</p>
+                <p class="font-extrabold text-[#5D4037]">085255205042</p>
+              </div>
+            </div>
+
+            <div class="bg-amber-50 p-4 rounded-2xl border-l-4 border-[#F57C00] space-y-1.5">
+              <h3 class="font-bold text-base text-[#5D4037]">🎯 Tujuan Pengembangan Aplikasi MAPPASITURU</h3>
+              <p class="text-sm text-[#5D4037]/90 leading-relaxed">
+              Aplikasi <b>MAPPASITURU</b> (<i>Media Aplikasi Pembelajaran Pengenalan Aksara Secara Interaktif melalui Tulis, Ucap, Rangkai, dan Uji</i>) dikembangkan untuk membantu murid Sekolah Dasar (khususnya SD Kelas 3–4 (Fase B)) mempelajari Bahasa Bugis dan Aksara Lontara melalui media digital yang interaktif, menyenangkan, dan mudah dipahami, sekaligus mendukung upaya pelestarian budaya serta bahasa daerah Sulawesi Selatan sejak dini khususnya di Kabupaten Bulukumba.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 5. HALAMAN MATERI PEMBELAJARAN                            -->
+  <!-- ========================================================= -->
+  <section id="page-materi" class="page-section space-y-6">
+    <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-orange-200 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-orange-100 pb-4">
+        <div>
+          <span class="bg-[#FFC107] text-[#5D4037] text-xs font-extrabold px-3 py-1 rounded-full">9 BAB MATERI SISTEMATIS</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] mt-1">Materi Pembelajaran Bahasa Bugis & Aksara Lontara</h2>
+        </div>
+      </div>
+
+      <!-- Tab Bab Materi -->
+      <div id="materiTabs" class="flex flex-wrap gap-2">
+        <!-- Diisi otomatis via JS -->
+      </div>
+
+      <!-- Konten Bab Materi Aktif -->
+      <div id="materiContentBox" class="bg-[#FFF3E0]/70 rounded-3xl p-5 sm:p-7 border-2 border-[#FFB74D]">
+        <!-- Diisi otomatis via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 6. HALAMAN LATIN -> LONTARA                               -->
+  <!-- ========================================================= -->
+  <section id="page-latin2lontara" class="page-section space-y-6">
+    <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-orange-200 space-y-6">
+      <div class="border-b border-orange-100 pb-4">
+        <span class="bg-orange-100 text-[#F57C00] text-xs font-extrabold px-3 py-1 rounded-full">MESIN TRANSLITERASI FONETIK BUGIS</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] mt-1">Konversi Latin → Aksara Lontara</h2>
+        <p class="text-sm text-[#5D4037]/80">Ketik kata atau kalimat dalam Bahasa Bugis, lalu lihat perubahan menjadi Aksara Lontara sesuai kaidah fonetik Bugis.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Input Latin -->
+        <div class="lg:col-span-6 space-y-4">
+          <label class="block text-sm font-extrabold text-[#5D4037]">Masukkan Kata / Kalimat Bahasa Bugis (Latin):</label>
+          <textarea id="latinInput" rows="3" placeholder="Contoh: manre, magguru, lao ri sikolae, bala..." class="w-full p-4 rounded-2xl border-2 border-[#FFB74D] focus:border-[#F57C00] focus:outline-none text-lg font-bold text-[#5D4037] bg-[#FFF3E0]/40"></textarea>
+
+          <!-- Tombol Contoh Cepat -->
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="font-bold text-[#5D4037]/75">Contoh Uji Cepat:</span>
+            <button onclick="setLatinSample('manre')" class="bg-orange-100 hover:bg-orange-200 text-[#F57C00] font-extrabold px-3 py-1.5 rounded-xl">manre (ᨆᨋᨙ)</button>
+            <button onclick="setLatinSample('magguru')" class="bg-orange-100 hover:bg-orange-200 text-[#F57C00] font-extrabold px-3 py-1.5 rounded-xl">magguru</button>
+            <button onclick="setLatinSample('bala')" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-extrabold px-3 py-1.5 rounded-xl">bala (Uji Ambigu)</button>
+            <button onclick="setLatinSample('mappasituru')" class="bg-orange-100 hover:bg-orange-200 text-[#F57C00] font-extrabold px-3 py-1.5 rounded-xl">mappasituru</button>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5">
+            <button onclick="convertLatinToLontaraUI()" class="btn-bounce bg-[#F57C00] hover:bg-orange-600 text-white font-extrabold px-6 py-3 rounded-2xl text-sm shadow flex items-center gap-2">
+              <span>🔄</span> Konversi ke Lontara
+            </button>
+            <button onclick="speakCurrentLatin()" class="btn-bounce bg-[#FFC107] hover:bg-yellow-400 text-[#5D4037] font-extrabold px-4 py-3 rounded-2xl text-sm shadow flex items-center gap-1.5">
+              <span>🔊</span> Dengarkan
+            </button>
+            <button onclick="clearLatinConverter()" class="btn-bounce bg-stone-200 hover:bg-stone-300 text-[#5D4037] font-bold px-4 py-3 rounded-2xl text-sm">
+              🗑️ Hapus
+            </button>
+          </div>
+        </div>
+
+        <!-- Output Lontara & Penjelasan -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="bg-gradient-to-br from-[#FFF3E0] to-amber-50 rounded-3xl p-5 border-2 border-[#FFB74D] text-center space-y-3 relative">
+            <span class="text-xs font-extrabold text-[#F57C00] uppercase tracking-wider">Hasil Aksara Lontara</span>
+            <div id="lontaraOutputDisplay" class="lontara-text text-4xl sm:text-5xl font-bold text-[#5D4037] min-h-[72px] flex items-center justify-center break-words">
+              ᨆᨋᨙ
+            </div>
+            <p id="lontaraOutputSubtitle" class="text-xs font-bold text-[#5D4037]/75">Contoh awal: "manre" → ᨆᨋᨙ</p>
+            <div class="pt-1">
+              <button onclick="copyLontaraResult()" class="btn-bounce bg-white hover:bg-orange-100 text-[#5D4037] font-bold px-4 py-2 rounded-xl text-xs border border-orange-300 inline-flex items-center gap-1.5 shadow-2xs">
+                <span>📋</span> Salin Hasil Lontara
+              </button>
+            </div>
+          </div>
+
+          <!-- Kotak Peringatan Ambiguitas -->
+          <div id="latinAmbiguityBox" class="hidden bg-amber-100 border-l-4 border-amber-600 p-4 rounded-2xl text-xs sm:text-sm text-amber-950 space-y-1.5">
+            <p class="font-extrabold flex items-center gap-1.5">
+              <span>⚠️</span> Perhatian! Aksara Lontara ini memiliki kemungkinan pembacaan berbeda. Perhatikan konteks kata dan kalimatnya.
+            </p>
+            <p id="latinAmbiguityDetail" class="leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Penjelasan Proses Perubahan -->
+      <div class="bg-stone-50 rounded-2xl p-4 sm:p-5 border border-stone-200 space-y-2">
+        <h3 class="font-bold text-sm sm:text-base text-[#5D4037]">🔍 Penjelasan Proses Perubahan & Kaidah Lontara:</h3>
+        <div id="latinStepExplanation" class="text-xs sm:text-sm text-[#5D4037]/90 space-y-1">
+          <p>• Kata <b>"manre"</b> dipetakan menjadi suku kata terbuka <b>ma</b> (ᨆ) + <b>nre</b> (ᨋ + tanda vokal <i>kecce' riolo</i> ᨙ) → <b>ᨆᨋᨙ</b>.</p>
+          <p>• Catatan kaidah: Sistem Aksara Lontara tradisional tidak menuliskan huruf konsonan mati di akhir suku kata secara eksplisit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 7. HALAMAN LONTARA -> LATIN (PAPAN KETIK VIRTUAL)         -->
+  <!-- ========================================================= -->
+  <section id="page-lontara2latin" class="page-section space-y-6">
+    <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-orange-200 space-y-6">
+      <div class="border-b border-orange-100 pb-4">
+        <span class="bg-[#FFC107] text-[#5D4037] text-xs font-extrabold px-3 py-1 rounded-full">PAPAN KETIK VIRTUAL 23 AKSARA & ANA' SURE'</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] mt-1">Konversi Aksara Lontara → Latin</h2>
+        <p class="text-sm text-[#5D4037]/80">Gunakan tombol 23 huruf dasar dan tanda vokal di bawah ini untuk merangkai Aksara Lontara dan melihat bacaan Latinnya.</p>
+      </div>
+
+      <!-- Layar Input Lontara & Hasil Latin -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 space-y-3">
+          <label class="text-sm font-extrabold text-[#5D4037]">Rangkaian Aksara Lontara:</label>
+          <input id="lontaraVirtualInput" type="text" readonly placeholder="Klik tombol aksara di bawah..." class="lontara-text w-full p-4 rounded-2xl border-2 border-[#F57C00] bg-[#FFF3E0]/50 text-3xl sm:text-4xl font-bold text-[#5D4037] focus:outline-none" />
+          <div class="flex flex-wrap gap-2">
+            <button onclick="appendLontaraChar(' ')" class="btn-bounce bg-orange-100 hover:bg-orange-200 text-[#5D4037] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm">
+              ␣ Spasi
+            </button>
+            <button onclick="backspaceLontaraChar()" class="btn-bounce bg-amber-100 hover:bg-amber-200 text-[#5D4037] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm">
+              ⌫ Hapus 1
+            </button>
+            <button onclick="clearLontaraVirtual()" class="btn-bounce bg-stone-200 hover:bg-stone-300 text-[#5D4037] font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm">
+              🗑️ Hapus Semua
+            </button>
+            <button onclick="convertLontaraToLatinUI()" class="btn-bounce bg-[#F57C00] hover:bg-orange-600 text-white font-extrabold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow ml-auto">
+              🔄 Konversi
+            </button>
+          </div>
+          <!-- Contoh Uji Cepat Lontara -->
+          <div class="flex flex-wrap items-center gap-2 text-xs pt-1">
+            <span class="font-bold text-[#5D4037]/75">Contoh Klik:</span>
+            <button onclick="setLontaraSample('ᨅᨒ')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold px-3 py-1 rounded-xl lontara-text text-base">ᨅᨒ (Ambigu)</button>
+            <button onclick="setLontaraSample('ᨆᨋᨙ')" class="bg-orange-100 hover:bg-orange-200 text-[#F57C00] font-extrabold px-3 py-1 rounded-xl lontara-text text-base">ᨆᨋᨙ</button>
+            <button onclick="setLontaraSample('ᨆᨄᨔᨗᨈᨘᨑᨘ')" class="bg-orange-100 hover:bg-orange-200 text-[#F57C00] font-extrabold px-3 py-1 rounded-xl lontara-text text-base">ᨆᨄᨔᨗᨈᨘᨑᨘ</button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-3">
+          <label class="text-sm font-extrabold text-[#5D4037]">Hasil Pembacaan Latin:</label>
+          <div class="bg-[#FFF3E0] p-4 rounded-2xl border-2 border-[#FFB74D] min-h-[76px] flex items-center justify-between gap-3">
+            <p id="latinFromLontaraResult" class="text-xl sm:text-2xl font-extrabold text-[#F57C00]">(Belum ada input)</p>
+            <button onclick="speakLatinFromLontara()" class="btn-bounce bg-[#F57C00] text-white px-4 py-2 rounded-xl text-xs font-bold shadow flex-shrink-0">
+              🔊 Ucapkan
+            </button>
+          </div>
+
+          <!-- Peringatan Ambiguitas Lontara -> Latin -->
+          <div id="lontaraAmbiguityBox" class="hidden bg-amber-100 border-l-4 border-amber-600 p-4 rounded-2xl text-xs sm:text-sm text-amber-950 space-y-1">
+            <p class="font-extrabold">⚠️ Perhatian! Aksara Lontara ini memiliki kemungkinan pembacaan berbeda. Perhatikan konteks kata dan kalimatnya.</p>
+            <div id="lontaraAmbiguityAlternatives" class="space-y-1"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Papan Ketik Tanda Vokal (Ana' Sure') -->
+      <div class="space-y-2">
+        <h3 class="text-sm font-extrabold text-[#F57C00]">1. Pilih Tanda Vokal (Ana' Sure') — Klik setelah memilih huruf dasar:</h3>
+        <div id="virtualVowelKeys" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+
+      <!-- Papan Ketik 23 Huruf Dasar -->
+      <div class="space-y-2">
+        <h3 class="text-sm font-extrabold text-[#5D4037]">2. Pilih 23 Huruf Dasar Aksara Lontara (Ina Sure'):</h3>
+        <div id="virtualBaseKeys" class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-12 gap-2">
+          <!-- Diisi via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 8. HALAMAN KAMUS BAHASA BUGIS                             -->
+  <!-- ========================================================= -->
+  <section id="page-kamus" class="page-section space-y-6">
+    <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-orange-200 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-orange-100 pb-4">
+        <div>
+          <span class="bg-[#FFC107] text-[#5D4037] text-xs font-extrabold px-3 py-1 rounded-full">KAMUS DIGITAL BERGAMBAR & AUDIO</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] mt-1">Kamus Bahasa Bugis – Indonesia – Lontara</h2>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="bg-[#FFF3E0] px-4 py-2 rounded-2xl border border-orange-200 text-xs sm:text-sm font-bold text-[#5D4037]">
+            Total: <span id="kamusTotalCount" class="text-[#F57C00] font-extrabold">0</span> Kosakata
+          </span>
+          <button onclick="openTeacherVocabShortcut()" class="btn-bounce bg-[#5D4037] hover:bg-stone-800 text-[#FFC107] font-extrabold px-3.5 py-2 rounded-2xl text-xs sm:text-sm flex items-center gap-1.5 shadow-xs">
+            <span>✏️</span> Kelola Kosakata (Mode Guru)
+          </button>
+        </div>
+      </div>
+
+      <!-- Pencarian & Filter Kategori -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <div class="md:col-span-7 relative">
+          <input id="kamusSearchInput" oninput="filterKamus()" type="text" placeholder="🔍 Cari kata Bahasa Indonesia, Bugis, atau Lontara..." class="w-full pl-4 pr-4 py-3 rounded-2xl border-2 border-[#FFB74D] focus:border-[#F57C00] focus:outline-none text-sm font-bold" />
+        </div>
+        <div class="md:col-span-5">
+          <select id="kamusCategoryFilter" onchange="filterKamus()" class="w-full px-4 py-3 rounded-2xl border-2 border-[#FFB74D] focus:border-[#F57C00] focus:outline-none text-sm font-bold bg-[#FFF3E0]/50">
+            <option value="ALL">📂 Semua Kategori (6 Kategori)</option>
+            <option value="Kegiatan di rumah">🏠 Kegiatan di rumah</option>
+            <option value="Kegiatan di sekolah">🏫 Kegiatan di sekolah</option>
+            <option value="Anggota keluarga">👨‍👩‍👧‍👦 Anggota keluarga</option>
+            <option value="Peralatan sekolah">🎒 Peralatan sekolah</option>
+            <option value="Makanan dan minuman">🍚 Makanan dan minuman</option>
+            <option value="Aktivitas sehari-hari">☀️ Aktivitas sehari-hari</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Daftar Kartu Kamus -->
+      <div id="kamusGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Diisi otomatis via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 9. HALAMAN LATIHAN MENULIS LONTARA (CANVAS INTERAKTIF)     -->
+  <!-- ========================================================= -->
+  <section id="page-menulis" class="page-section space-y-6">
+    <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-orange-200 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-orange-100 pb-4">
+        <div>
+          <span class="bg-orange-100 text-[#F57C00] text-xs font-extrabold px-3 py-1 rounded-full">PAPAN TULIS DIGITAL INTERAKTIF</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] mt-1">Latihan Menulis Aksara Lontara</h2>
+          <p class="text-xs sm:text-sm text-[#5D4037]/80">Ikuti garis panduan huruf Lontara menggunakan jari (layar sentuh) atau mouse!</p>
+        </div>
+        <div class="bg-[#FFF3E0] px-4 py-2 rounded-2xl border border-orange-300 text-xs sm:text-sm font-extrabold text-[#F57C00]">
+          Latihan Selesai: <span id="writingCountBadge">0</span> ⭐
+        </div>
+      </div>
+
+      <!-- Kontrol Pilihan Huruf/Kata Panduan & Alat Pena -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center bg-[#FFF3E0] p-4 rounded-2xl border border-orange-200">
+        <div class="lg:col-span-5 space-y-1">
+          <label class="text-xs font-extrabold text-[#5D4037]">Pilih Huruf / Kosakata Panduan:</label>
+          <select id="writingGuideSelect" onchange="changeWritingGuide()" class="w-full px-3 py-2.5 rounded-xl border-2 border-[#FFB74D] bg-white font-bold text-sm text-[#5D4037]">
+            <!-- Diisi via JS -->
+          </select>
+        </div>
+
+        <div class="lg:col-span-4 space-y-1">
+          <label class="text-xs font-extrabold text-[#5D4037]">Warna Pena:</label>
+          <div class="flex items-center gap-2">
+            <button onclick="setPenColor('#5D4037', this)" class="pen-color-btn w-8 h-8 rounded-full bg-[#5D4037] ring-4 ring-orange-300"></button>
+            <button onclick="setPenColor('#F57C00', this)" class="pen-color-btn w-8 h-8 rounded-full bg-[#F57C00]"></button>
+            <button onclick="setPenColor('#D32F2F', this)" class="pen-color-btn w-8 h-8 rounded-full bg-red-700"></button>
+            <button onclick="setPenColor('#1565C0', this)" class="pen-color-btn w-8 h-8 rounded-full bg-blue-800"></button>
+            <button onclick="setPenColor('#2E7D32', this)" class="pen-color-btn w-8 h-8 rounded-full bg-green-800"></button>
+          </div>
+        </div>
+
+        <div class="lg:col-span-3 space-y-1">
+          <label class="text-xs font-extrabold text-[#5D4037]">Ketebalan Pena: <span id="penSizeLabel">10px</span></label>
+          <input id="penSizeRange" type="range" min="4" max="22" value="10" oninput="setPenSize(this.value)" class="w-full accent-[#F57C00] cursor-pointer" />
+        </div>
+      </div>
+
+      <!-- Area Kanvas Menulis -->
+      <div class="relative w-full h-64 sm:h-80 lg:h-96 rounded-3xl border-4 border-[#FFB74D] bg-white overflow-hidden shadow-inner">
+        <canvas id="lontaraCanvas" class="w-full h-full touch-none cursor-crosshair block"></canvas>
+        <div class="absolute top-3 left-4 bg-orange-100/90 px-3 py-1 rounded-full text-xs font-extrabold text-[#5D4037] pointer-events-none">
+          Contoh: <span id="writingTargetLabel">ᨀ (Ka)</span>
+        </div>
+        <button onclick="speakWritingTarget()" class="btn-bounce absolute top-3 right-4 bg-[#F57C00] text-white px-3 py-1.5 rounded-full text-xs font-bold shadow">
+          🔊 Dengar Bunyi
+        </button>
+      </div>
+
+      <!-- Tombol Aksi Kanvas -->
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <button onclick="undoCanvasStroke()" class="btn-bounce bg-amber-100 hover:bg-amber-200 text-[#5D4037] font-extrabold px-5 py-3 rounded-2xl text-sm border border-amber-300">
+          ↩️ Ulangi Goresan (Undo)
+        </button>
+        <button onclick="clearWritingCanvas()" class="btn-bounce bg-stone-200 hover:bg-stone-300 text-[#5D4037] font-extrabold px-5 py-3 rounded-2xl text-sm">
+          🗑️ Hapus Papan
+        </button>
+        <button onclick="finishWritingExercise()" class="btn-bounce bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-2xl text-sm shadow-md flex items-center gap-2">
+          <span>✅</span> Selesai & Kumpulkan Bintang
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 10. HALAMAN PERMAINAN EDUKATIF (MENCOCOKKAN 3 UNSUR)        -->
+  <!-- ========================================================= -->
+  <section id="page-permainan" class="page-section space-y-6">
+    <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-orange-200 space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-orange-100 pb-4">
+        <div>
+          <span class="bg-[#FFC107] text-[#5D4037] text-xs font-extrabold px-3 py-1 rounded-full">PERMAINAN RANGKAI 3 UNSUR</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] mt-1">Cocokkan Indonesia ↔ Bugis ↔ Lontara</h2>
+          <p class="text-xs sm:text-sm text-[#5D4037]/80">Pilih 1 kartu dari masing-masing kolom (Indonesia, Bahasa Bugis, dan Aksara Lontara) yang memiliki arti sama!</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="bg-[#FFF3E0] px-4 py-2 rounded-2xl border border-orange-300 text-sm font-extrabold text-[#F57C00]">
+            Skor: <span id="gameScoreDisplay">0</span>
+          </div>
+          <div id="gameTimerDisplay" class="hidden bg-red-100 px-4 py-2 rounded-2xl border border-red-300 text-sm font-extrabold text-red-700">
+            ⏱️ <span id="gameTimeLeft">60</span>d
+          </div>
+          <label class="flex items-center gap-1.5 bg-stone-100 px-3 py-2 rounded-2xl text-xs font-bold cursor-pointer">
+            <input id="gameTimerToggle" type="checkbox" onchange="startNewMatchingGame()" class="accent-[#F57C00]" />
+            <span>Pakai Waktu</span>
+          </label>
+          <button onclick="startNewMatchingGame()" class="btn-bounce bg-[#F57C00] text-white font-extrabold px-4 py-2 rounded-2xl text-xs sm:text-sm shadow">
+            🔄 Soal Acak Baru
+          </button>
+        </div>
+      </div>
+
+      <!-- Status Pilihan Aktif -->
+      <div class="bg-[#FFF3E0] p-3.5 rounded-2xl border border-orange-200 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-[#5D4037]">Pilihanmu:</span>
+          <span id="selColIndo" class="bg-white px-3 py-1 rounded-xl border border-orange-300 text-[#5D4037]">1. Indonesia: -</span>
+          <span id="selColBugis" class="bg-white px-3 py-1 rounded-xl border border-orange-300 text-[#F57C00]">2. Bugis: -</span>
+          <span id="selColLontara" class="bg-white px-3 py-1 rounded-xl border border-orange-300 text-[#5D4037] lontara-text">3. Lontara: -</span>
+        </div>
+        <span id="gameMatchedCount" class="text-emerald-700 font-extrabold">Terpasang: 0 / 4</span>
+      </div>
+
+      <!-- 3 Kolom Kartu Permainan -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-orange-50/70 p-4 rounded-3xl border-2 border-orange-200 space-y-2.5">
+          <h3 class="text-center font-extrabold text-sm text-[#5D4037] bg-white py-1.5 rounded-xl">🇮🇩 Bahasa Indonesia</h3>
+          <div id="gameColIndo" class="space-y-2.5"></div>
+        </div>
+        <div class="bg-amber-50/70 p-4 rounded-3xl border-2 border-amber-200 space-y-2.5">
+          <h3 class="text-center font-extrabold text-sm text-[#F57C00] bg-white py-1.5 rounded-xl">🌺 Bahasa Bugis</h3>
+          <div id="gameColBugis" class="space-y-2.5"></div>
+        </div>
+        <div class="bg-yellow-50/70 p-4 rounded-3xl border-2 border-yellow-300 space-y-2.5">
+          <h3 class="text-center font-extrabold text-sm text-[#5D4037] bg-white py-1.5 rounded-xl">📜 Aksara Lontara</h3>
+          <div id="gameColLontara" class="space-y-2.5"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 11. HALAMAN KUIS INTERAKTIF (7 TIPE SOAL)                  -->
+  <!-- ========================================================= -->
+  <section id="page-kuis" class="page-section space-y-6">
+    <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-orange-200 space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-orange-100 pb-4">
+        <div>
+          <span class="bg-[#FFC107] text-[#5D4037] text-xs font-extrabold px-3 py-1 rounded-full">UJI KEMAMPUAN 7 TIPE SOAL</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] mt-1">Kuis Interaktif MAPPASITURU</h2>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="quizProgressBadge" class="bg-[#FFF3E0] px-3.5 py-2 rounded-xl border border-orange-200 text-xs sm:text-sm font-extrabold text-[#5D4037]">
+            Soal 1 / 10
+          </span>
+          <span id="quizScoreBadge" class="bg-[#F57C00] text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold">
+            Skor: 0
+          </span>
+        </div>
+      </div>
+
+      <!-- Area Soal Kuis -->
+      <div id="quizMainArea" class="space-y-5">
+        <!-- Diisi otomatis via JS -->
+      </div>
+
+      <!-- Rekap Nilai Akhir Kuis -->
+      <div id="quizResultSummary" class="hidden bg-gradient-to-br from-[#FFF3E0] to-amber-100 rounded-3xl p-6 sm:p-8 text-center border-4 border-[#FFC107] space-y-4">
+        <div class="text-5xl">🏆</div>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-[#5D4037]">Selamat! Kuis Selesai</h3>
+        <p id="quizFinalText" class="text-lg font-bold text-[#F57C00]">Skor Akhir Kamu: 0 / 100</p>
+        <p id="quizFinalMessage" class="text-sm text-[#5D4037]/85 max-w-md mx-auto"></p>
+        <div class="pt-2 flex flex-wrap justify-center gap-3">
+          <button onclick="startNewQuiz()" class="btn-bounce bg-[#F57C00] text-white font-extrabold px-6 py-3 rounded-2xl text-sm shadow">
+            🔄 Ulangi Kuis Baru
+          </button>
+          <button onclick="navigateTo('progres')" class="btn-bounce bg-white text-[#5D4037] font-extrabold px-6 py-3 rounded-2xl text-sm border-2 border-[#F57C00]">
+            📊 Lihat Rapor & Lencana
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- 12. HALAMAN PROGRES BELAJAR MURID                         -->
+  <!-- ========================================================= -->
+    <!-- 12. HALAMAN PROGRES BELAJAR MURID                         -->
+    <!-- ========================================================= -->
+    <section id="page-progres" class="page-section space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-orange-200 space-y-6">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-orange-100 pb-4">
+          <div>
+            <span class="bg-[#FFC107] text-[#5D4037] text-xs font-extrabold px-3 py-1 rounded-full">RAPOR BELAJAR DIGITAL</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] mt-1">Progres Belajar Murid</h2>
+          </div>
+
+          <!-- Form Nama Murid & Kelas -->
+          <div class="flex flex-wrap items-center gap-2 bg-[#FFF3E0] p-3 rounded-2xl border border-orange-200">
+            <input id="studentNameInput" type="text" placeholder="Nama Murid..." class="bg-white px-3 py-2 rounded-xl border border-orange-300 text-xs sm:text-sm font-bold text-[#5D4037] w-40 sm:w-48" />
+            <select id="studentClassInput" class="bg-white px-3 py-2 rounded-xl border border-orange-300 text-xs sm:text-sm font-bold text-[#5D4037]">
+              <option value="Kelas 3 SD">Kelas 3 SD</option>
+              <option value="Kelas 4 SD">Kelas 4 SD</option>
+            </select>
+            <button onclick="saveStudentIdentity()" class="btn-bounce bg-[#F57C00] text-white font-extrabold px-4 py-2 rounded-xl text-xs sm:text-sm">
+              Simpan
+            </button>
+          </div>
+        </div>
+
+        <!-- Bar Persentase Penguasaan Materi -->
+        <div class="bg-[#FFF3E0] p-5 rounded-3xl border-2 border-[#FFB74D] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-sm sm:text-base text-[#5D4037]">Persentase Penguasaan Materi MAPPASITURU</span>
+            <span id="masteryPercentText" class="text-xl sm:text-2xl font-extrabold text-[#F57C00]">0%</span>
+          </div>
+          <div class="w-full h-5 bg-white rounded-full overflow-hidden border border-orange-300 p-0.5">
+            <div id="masteryProgressBar" class="h-full bg-gradient-to-r from-[#F57C00] to-[#FFC107] rounded-full transition-all duration-500" style="width: 0%"></div>
+          </div>
+          <p class="text-xs text-[#5D4037]/80 font-semibold">Persentase meningkat otomatis saat kamu membaca materi, berlatih menulis, bermain, dan mengerjakan kuis!</p>
+        </div>
+
+        <!-- 4 Kartu Statistik Utama -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-orange-50 border-2 border-orange-200 rounded-2xl p-4 text-center space-y-1">
+            <span class="text-3xl">✍️</span>
+            <p class="text-2xl sm:text-3xl font-extrabold text-[#F57C00]" id="statWritingCount">0</p>
+            <p class="text-xs font-bold text-[#5D4037]">Latihan Menulis Selesai</p>
+          </div>
+          <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-4 text-center space-y-1">
+            <span class="text-3xl">📝</span>
+            <p class="text-2xl sm:text-3xl font-extrabold text-[#5D4037]" id="statQuizBest">0</p>
+            <p class="text-xs font-bold text-[#5D4037]">Skor Kuis Tertinggi</p>
+          </div>
+          <div class="bg-yellow-50 border-2 border-yellow-300 rounded-2xl p-4 text-center space-y-1">
+            <span class="text-3xl">🎮</span>
+            <p class="text-2xl sm:text-3xl font-extrabold text-[#F57C00]" id="statGameCount">0</p>
+            <p class="text-xs font-bold text-[#5D4037]">Permainan Diselesaikan</p>
+          </div>
+          <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-4 text-center space-y-1">
+            <span class="text-3xl">📖</span>
+            <p class="text-2xl sm:text-3xl font-extrabold text-emerald-700" id="statMateriCount">0 / 9</p>
+            <p class="text-xs font-bold text-[#5D4037]">Bab Materi Dipelajari</p>
+          </div>
+        </div>
+
+        <!-- Lencana Pencapaian (Badges) -->
+        <div class="space-y-3">
+          <h3 class="text-lg sm:text-xl font-bold text-[#5D4037] flex items-center gap-2">
+            <span>🎖️</span> Lencana Pencapaian Murid
+          </h3>
+          <div id="badgesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- 13. HALAMAN MODE GURU                                     -->
+    <!-- ========================================================= -->
+    <section id="page-guru" class="page-section space-y-6">
+      <div class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border-2 border-[#5D4037] space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-stone-200 pb-4">
+          <div>
+            <span class="bg-[#5D4037] text-[#FFC107] text-xs font-extrabold px-3 py-1 rounded-full">PANEL ADMINISTRASI PENDIDIK</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#5D4037] mt-1">Mode Guru MAPPASITURU</h2>
+            <p class="text-sm text-[#5D4037]/80">Kelola seluruh kosakata & Aksara Lontara, foto banner utama, foto profil pengembang, dan progres murid.</p>
+          </div>
+          <button onclick="lockTeacherMode()" class="btn-bounce bg-stone-200 hover:bg-stone-300 text-[#5D4037] font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">
+            🔒 Kunci Mode Guru
+          </button>
+        </div>
+
+        <!-- Navigasi Tab Mode Guru -->
+        <div class="flex flex-wrap gap-2 bg-[#FFF3E0] p-2 rounded-2xl border border-orange-200">
+          <button id="guruTabBtn-vocab" onclick="switchGuruTab('vocab')" class="btn-bounce bg-[#F57C00] text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow">
+            📚 Manajemen Kosakata & Aksara Lontara
+          </button>
+          <button id="guruTabBtn-media" onclick="switchGuruTab('media')" class="btn-bounce bg-white text-[#5D4037] font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-orange-200">
+            🖼️ Foto Banner & Profil Pengembang
+          </button>
+          <button id="guruTabBtn-progress" onclick="switchGuruTab('progress')" class="btn-bounce bg-white text-[#5D4037] font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-orange-200">
+            📊 Rekap Progres Murid
+          </button>
+        </div>
+
+        <!-- TAB 1: MANAJEMEN KOSAKATA & AKSARA LONTARA (EDIT & TAMBAH SEMUA KATA) -->
+        <div id="guruTabContent-vocab" class="space-y-6">
+          <!-- Form Tambah / Edit Kosakata -->
+          <div id="vocabEditorCard" class="bg-[#FFF3E0] p-5 sm:p-6 rounded-3xl border-2 border-[#F57C00] space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-orange-200 pb-3">
+              <div>
+                <span id="vocabFormModeBadge" class="bg-[#F57C00] text-white text-xs font-extrabold px-3 py-1 rounded-full">MODE TAMBAH KOSAKATA BARU</span>
+                <h3 id="vocabFormTitle" class="text-lg sm:text-xl font-bold text-[#5D4037] mt-1">Tambah Kosakata & Aksara Lontara</h3>
+              </div>
+              <button id="cancelEditVocabBtn" onclick="resetVocabEditorForm()" class="hidden btn-bounce bg-stone-200 hover:bg-stone-300 text-[#5D4037] font-bold px-3.5 py-2 rounded-xl text-xs">
+                ✕ Batal Edit (Kembali ke Mode Tambah)
+              </button>
+            </div>
+
+            <input type="hidden" id="editVocabId" value="" />
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+              <!-- Bahasa Indonesia -->
+              <div class="space-y-1">
+                <label class="text-xs font-extrabold text-[#5D4037]">1. Kata Bahasa Indonesia *</label>
+                <input id="formVocabIndo" type="text" placeholder="Contoh: Makan pagi" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#FFB74D] focus:border-[#F57C00] focus:outline-none text-sm font-bold bg-white" />
+              </div>
+
+              <!-- Bahasa Bugis -->
+              <div class="space-y-1">
+                <label class="text-xs font-extrabold text-[#5D4037]">2. Kata Bahasa Bugis *</label>
+                <input id="formVocabBugis" type="text" placeholder="Contoh: Manre élé" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#FFB74D] focus:border-[#F57C00] focus:outline-none text-sm font-bold bg-white" />
+              </div>
+
+              <!-- Kategori -->
+              <div class="space-y-1">
+                <label class="text-xs font-extrabold text-[#5D4037]">3. Kategori Kamus</label>
+                <select id="formVocabCategory" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-[#FFB74D] focus:border-[#F57C00] focus:outline-none text-sm font-bold bg-white">
+                  <option value="Kegiatan di rumah">🏠 Kegiatan di rumah</option>
+                  <option value="Kegiatan di sekolah">🏫 Kegiatan di sekolah</option>
+                  <option value="Anggota keluarga">👨‍👩‍👧‍👦 Anggota keluarga</option>
+                  <option value="Peralatan sekolah">🎒 Peralatan sekolah</option>
+                  <option value="Makanan dan minuman">🍚 Makanan dan minuman</option>
+                  <option value="Aktivitas sehari-hari">☀️ Aktivitas sehari-hari</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Aksara Lontara + Tombol Konversi & Mini Keyboard Lontara -->
+            <div class="bg-white p-4 rounded-2xl border-2 border-[#FFB74D] space-y-3">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <label class="text-xs sm:text-sm font-extrabold text-[#F57C00]">4. Penulisan Aksara Lontara * (Dapat diketik dengan keyboard mini di bawah)</label>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" onclick="autoFillLontaraInEditor()" class="btn-bounce bg-[#FFC107] hover:bg-yellow-400 text-[#5D4037] font-extrabold px-3 py-1.5 rounded-xl text-xs shadow-2xs">
+                    ✨ Konversi Otomatis dari Bugis
+                  </button>
+                  <button type="button" onclick="backspaceEditorLontara()" class="btn-bounce bg-amber-100 hover:bg-amber-200 text-[#5D4037] font-bold px-2.5 py-1.5 rounded-xl text-xs">
+                    ⌫ Hapus 1
+                  </button>
+                  <button type="button" onclick="clearEditorLontara()" class="btn-bounce bg-stone-100 hover:bg-stone-200 text-[#5D4037] font-bold px-2.5 py-1.5 rounded-xl text-xs">
+                    🗑️ Kosongkan
+                  </button>
+                </div>
+              </div>
+
+              <input id="formVocabLontara" type="text" placeholder="Contoh: ᨆᨋᨙ ᨕᨙᨒᨙ" class="lontara-text w-full px-4 py-3 rounded-xl border-2 border-orange-300 focus:border-[#F57C00] focus:outline-none text-2xl sm:text-3xl font-bold text-[#5D4037] bg-[#FFF3E0]/40" />
+
+              <!-- Mini Virtual Keyboard Lontara untuk Guru -->
+              <details class="bg-[#FFF3E0]/60 rounded-xl p-3 border border-orange-200" open>
+                <summary class="text-xs font-extrabold text-[#5D4037] cursor-pointer select-none">
+                  ⌨️ Papan Ketik Aksara Lontara Mini (Klik untuk menyisipkan 23 Huruf Dasar & Tanda Vokal Ana' Sure')
+                </summary>
+                <div class="mt-2.5 space-y-2">
+                  <div id="guruMiniVowelKeys" class="flex flex-wrap gap-1.5"></div>
+                  <div id="guruMiniBaseKeys" class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-12 gap-1.5"></div>
+                </div>
+              </details>
+            </div>
+
+            <!-- Detail Tambahan: Arti, Contoh Kalimat, Ikon/Gambar, Status Tema -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <div class="space-y-1">
+                <label class="text-xs font-extrabold text-[#5D4037]">5. Arti / Penjelasan Singkat</label>
+                <input id="formVocabMeaning" type="text" placeholder="Penjelasan arti kata untuk murid SD..." class="w-full px-3.5 py-2.5 rounded-xl border border-orange-300 text-xs sm:text-sm font-bold bg-white" />
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-extrabold text-[#5D4037]">6. Ikon Emoji atau Gambar Ilustrasi</label>
+                <div class="flex items-center gap-2">
+                  <input id="formVocabIcon" type="text" value="📘" maxlength="4" class="w-16 text-center px-2 py-2 rounded-xl border border-orange-300 text-lg bg-white" title="Emoji ikon" />
+                  <label class="btn-bounce cursor-pointer bg-white hover:bg-orange-100 text-[#5D4037] border border-orange-300 font-bold px-3 py-2.5 rounded-xl text-xs flex-1 text-center">
+                    📷 Unggah Gambar Ilustrasi (Opsional)
+                    <input type="file" accept="image/*" onchange="handleVocabImageUpload(event)" class="hidden" />
+                  </label>
+                  <button type="button" id="clearVocabImgBtn" onclick="clearVocabEditorImage()" class="hidden bg-red-100 text-red-700 font-bold px-2.5 py-2.5 rounded-xl text-xs">✕</button>
+                </div>
+                <img id="formVocabImgPreview" src="" alt="Preview Ilustrasi" class="hidden h-14 w-14 object-cover rounded-xl border border-orange-300 mt-1" />
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-extrabold text-[#5D4037]">7. Contoh Kalimat (Bahasa Bugis)</label>
+                <input id="formVocabExBugis" type="text" placeholder="Contoh: Manre ma ri éléé." class="w-full px-3.5 py-2.5 rounded-xl border border-orange-300 text-xs sm:text-sm font-bold bg-white" />
+              </div>
+
+              <div class="space-y-1">
+                <label class="text-xs font-extrabold text-[#5D4037]">8. Contoh Kalimat (Aksara Lontara & Arti Indonesia)</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <input id="formVocabExLontara" type="text" placeholder="Lontara kalimat..." class="lontara-text px-3 py-2 rounded-xl border border-orange-300 text-sm font-bold bg-white" />
+                  <input id="formVocabExIndo" type="text" placeholder="Arti bahasa Indonesia..." class="px-3 py-2 rounded-xl border border-orange-300 text-xs sm:text-sm font-bold bg-white" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Checkbox Tema Utama & Tombol Simpan -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-orange-200">
+              <label class="flex items-center gap-2.5 cursor-pointer bg-white px-4 py-2.5 rounded-2xl border border-orange-300">
+                <input id="formVocabIsTema" type="checkbox" class="w-4 h-4 accent-[#F57C00]" />
+                <span class="text-xs sm:text-sm font-extrabold text-[#5D4037]">Tampilkan juga di halaman Tema Pembelajaran (<i>jama-jamang e'sso-e'sso</i>)</span>
+              </label>
+
+              <button type="button" onclick="saveVocabEntryFromGuru()" class="btn-bounce bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-6 py-3 rounded-2xl text-sm shadow-md flex items-center justify-center gap-2">
+                <span>💾</span>
+                <span id="saveVocabBtnLabel">Simpan Kosakata ke Aplikasi</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Daftar Seluruh Kosakata & Aksara Lontara (Bisa Dicari, Diedit, Dihapus) -->
+          <div class="bg-stone-50 p-5 rounded-3xl border border-stone-200 space-y-4">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+              <div>
+                <h3 class="font-bold text-lg text-[#5D4037]">📋 Daftar Semua Kata & Aksara Lontara (<span id="guruVocabTotalCount">0</span> Kata)</h3>
+                <p class="text-xs text-[#5D4037]/75">Klik tombol <b>Edit</b> pada kata mana pun untuk mengubah penulisan Bahasa Bugis, Indonesia, maupun Aksara Lontara-nya.</p>
+              </div>
+              <button onclick="resetAllVocabToDefault()" class="btn-bounce bg-red-100 hover:bg-red-200 text-red-800 font-extrabold px-4 py-2 rounded-xl text-xs border border-red-300 self-start md:self-auto">
+                🔄 Reset Semua Kata ke Data Bawaan
+              </button>
+            </div>
+
+            <!-- Filter Pencarian Daftar Kosakata Guru -->
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+              <input id="guruVocabSearch" oninput="renderGuruVocabTable()" type="text" placeholder="🔍 Cari kata untuk diedit (Indonesia, Bugis, atau Lontara)..." class="sm:col-span-7 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-bold" />
+              <select id="guruVocabFilterCat" onchange="renderGuruVocabTable()" class="sm:col-span-5 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs sm:text-sm font-bold">
+                <option value="ALL">Semua Kategori & Tema</option>
+                <option value="TEMA_ONLY">⭐ Khusus Kosakata Tema Utama</option>
+                <option value="Kegiatan di rumah">🏠 Kegiatan di rumah</option>
+                <option value="Kegiatan di sekolah">🏫 Kegiatan di sekolah</option>
+                <option value="Anggota keluarga">👨‍👩‍👧‍👦 Anggota keluarga</option>
+                <option value="Peralatan sekolah">🎒 Peralatan sekolah</option>
+                <option value="Makanan dan minuman">🍚 Makanan dan minuman</option>
+                <option value="Aktivitas sehari-hari">☀️ Aktivitas sehari-hari</option>
+              </select>
+            </div>
+
+            <!-- Tabel / Kartu Daftar Kata -->
+            <div id="guruVocabListContainer" class="space-y-2.5 max-h-[540px] overflow-y-auto pr-1">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: PENGATURAN FOTO BANNER & FOTO PROFIL PENGEMBANG -->
+        <div id="guruTabContent-media" class="hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- a. Unggah Foto Banner Utama -->
+          <div class="bg-[#FFF3E0] p-5 rounded-3xl border-2 border-[#FFB74D] space-y-3">
+            <h3 class="font-bold text-lg text-[#5D4037]">🖼️ 1. Foto Banner Utama Beranda</h3>
+            <p class="text-xs text-[#5D4037]/80">Unggah foto kegiatan pembelajaran atau banner sekolah (tersimpan otomatis di browser).</p>
+            <div class="w-full h-40 rounded-2xl bg-white border-2 border-dashed border-orange-300 overflow-hidden flex items-center justify-center">
+              <img id="guruPreviewBanner" src="" alt="Preview Banner" class="hidden w-full h-full object-cover" />
+              <span id="guruPreviewBannerEmpty" class="text-xs font-bold text-[#5D4037]/60">Menggunakan Ilustrasi Kartun Default</span>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <label class="btn-bounce cursor-pointer bg-[#F57C00] hover:bg-orange-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">
+                📤 Pilih & Unggah Foto
+                <input type="file" accept="image/*" onchange="handleBannerUpload(event)" class="hidden" />
+              </label>
+              <button onclick="resetBannerPhoto()" class="btn-bounce bg-white hover:bg-stone-100 text-[#5D4037] font-bold px-4 py-2 rounded-xl text-xs sm:text-sm border border-stone-300">
+                🔄 Reset Default
+              </button>
+            </div>
+          </div>
+
+          <!-- b. Unggah Foto Profil Pengembang -->
+          <div class="bg-[#FFF3E0] p-5 rounded-3xl border-2 border-[#FFB74D] space-y-3">
+            <h3 class="font-bold text-lg text-[#5D4037]">👨‍🏫 2. Foto Profil Pengembang</h3>
+            <p class="text-xs text-[#5D4037]/80">Unggah foto profil Andi Akbar, S.Pd., Gr., M.Pd. untuk ditampilkan di Beranda & Halaman Profil.</p>
+            <div class="w-36 h-40 mx-auto rounded-2xl bg-white border-2 border-dashed border-orange-300 overflow-hidden flex items-center justify-center">
+              <img id="guruPreviewDev" src="" alt="Preview Foto Pengembang" class="hidden w-full h-full object-cover" />
+              <span id="guruPreviewDevEmpty" class="text-xs font-bold text-[#5D4037]/60 text-center px-2">Avatar Default</span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-2">
+              <label class="btn-bounce cursor-pointer bg-[#F57C00] hover:bg-orange-600 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">
+                📤 Pilih & Unggah Foto
+                <input type="file" accept="image/*" onchange="handleDevPhotoUpload(event)" class="hidden" />
+              </label>
+              <button onclick="resetDevPhoto()" class="btn-bounce bg-white hover:bg-stone-100 text-[#5D4037] font-bold px-4 py-2 rounded-xl text-xs sm:text-sm border border-stone-300">
+                🔄 Reset Default
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: PANTAU PROGRES MURID -->
+        <div id="guruTabContent-progress" class="hidden bg-stone-50 p-5 rounded-3xl border border-stone-200 space-y-3">
+          <h3 class="font-bold text-lg text-[#5D4037]">📊 Rekap Progres Murid Aktif</h3>
+          <div id="guruStudentSummary" class="bg-white p-4 rounded-2xl border border-stone-200 text-sm space-y-1.5">
+            <!-- Diisi via JS -->
+          </div>
+          <button onclick="resetStudentProgressData()" class="btn-bounce bg-red-600 hover:bg-red-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm">
+            🗑️ Reset Data Progres Murid
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL LOGIN PIN MODE GURU -->
+  <div id="teacherPinModal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-4 border-[#F57C00] space-y-4 text-center">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-[#FFF3E0] flex items-center justify-center text-3xl border-2 border-[#FFB74D]">
+        🔐
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-[#5D4037]">Masuk ke Mode Guru</h3>
+        <p class="text-xs text-[#5D4037]/80 mt-1">Masukkan PIN Guru untuk mengelola foto banner, foto profil, dan data belajar.</p>
+        <p class="text-xs font-extrabold text-[#F57C00] mt-1 bg-orange-50 py-1 px-2 rounded-lg inline-block">Petunjuk PIN Default: 1234</p>
+      </div>
+      <input id="teacherPinInput" type="password" maxlength="6" placeholder="••••" class="w-full text-center text-2xl tracking-widest font-extrabold py-3 rounded-2xl border-2 border-[#FFB74D] focus:border-[#F57C00] focus:outline-none" />
+      <div class="flex gap-2">
+        <button onclick="closeTeacherLoginModal()" class="flex-1 bg-stone-200 hover:bg-stone-300 text-[#5D4037] font-bold py-2.5 rounded-xl text-sm">
+          Batal
+        </button>
+        <button onclick="verifyTeacherPin()" class="flex-1 bg-[#F57C00] hover:bg-orange-600 text-white font-extrabold py-2.5 rounded-xl text-sm shadow">
+          Masuk
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER APLIKASI -->
+  <footer class="bg-white border-t-2 border-orange-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div>
+        <p class="font-bold text-sm text-[#5D4037]">MAPPASITURU – Media Pembelajaran Bahasa Bugis & Aksara Lontara</p>
+        <p class="text-xs text-[#5D4037]/75">Karya: <b>Andi Akbar, S.Pd., Gr., M.Pd.</b> • SD Negeri 173 Matekko, Kab. Bulukumba, Sulawesi Selatan</p>
+      </div>
+      <div class="lontara-text text-xl font-bold text-[#F57C00]">
+        ᨆᨄᨔᨗᨈᨘᨑᨘ
+      </div>
+    </div>
+    <div class="tenun-border h-2 w-full"></div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- JAVASCRIPT UTAMA APLIKASI MAPPASITURU                     -->
+  <!-- ========================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'mappasituru-default-id';
+    const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+
+    let cloudDb = null;
+    let cloudAuth = null;
+    let cloudUser = null;
+    let isCloudReady = false;
+
+    async function initCloudSync() {
+      if (!firebaseConfig) return;
+      try {
+        const app = initializeApp(firebaseConfig);
+        cloudDb = getFirestore(app);
+        cloudAuth = getAuth(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(cloudAuth, __initial_auth_token);
+          cloudUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(cloudAuth);
+          cloudUser = cred.user;
+        }
+
+        if (!cloudUser) return;
+        isCloudReady = true;
+
+        // Dengarkan perubahan data bersama (kosakata, foto banner, foto profil) secara real-time
+        const sharedDocRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'mappasituru_shared', 'config');
+        onSnapshot(sharedDocRef, (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          if (data.masterVocabularyJson) {
+            try {
+              const parsedVocab = JSON.parse(data.masterVocabularyJson);
+              if (Array.isArray(parsedVocab) && parsedVocab.length > 0) {
+                window.applyCloudSharedData({
+                  masterVocabulary: parsedVocab,
+                  heroBannerDataUrl: data.heroBannerDataUrl || '',
+                  devPhotoDataUrl: data.devPhotoDataUrl || ''
+                });
+              }
+            } catch (e) {
+              console.warn('Gagal memproses kosakata dari cloud:', e);
+            }
+          } else {
+            window.applyCloudSharedData({
+              heroBannerDataUrl: data.heroBannerDataUrl || '',
+              devPhotoDataUrl: data.devPhotoDataUrl || ''
+            });
+          }
+        }, (err) => {
+          console.warn('Gagal mendengarkan pembaruan cloud:', err);
+        });
+      } catch (err) {
+        console.warn('Sinkronisasi cloud belum aktif:', err);
+      }
+    }
+
+    window.pushSharedDataToCloud = async function(payload) {
+      if (!isCloudReady || !cloudUser || !cloudDb) return;
+      try {
+        const sharedDocRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'mappasituru_shared', 'config');
+        await setDoc(sharedDocRef, {
+          masterVocabularyJson: JSON.stringify(payload.masterVocabulary || []),
+          heroBannerDataUrl: payload.heroBannerDataUrl || '',
+          devPhotoDataUrl: payload.devPhotoDataUrl || '',
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (err) {
+        console.warn('Gagal menyimpan ke cloud:', err);
+      }
+    };
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initCloudSync();
+    });
+  </script>
+
+  <script>
+    /*****************************************************************
+     * 1. DATA INTI: 23 HURUF DASAR, ANA' SURE', TEMA, & KAMUS BUGIS
+     *****************************************************************/
+    const LONTARA_BASE_CHARS = [
+      { char: '\u1A00', latin: 'ka', name: 'Ka' },
+      { char: '\u1A01', latin: 'ga', name: 'Ga' },
+      { char: '\u1A02', latin: 'nga', name: 'Nga' },
+      { char: '\u1A03', latin: 'ngka', name: 'Ngka' },
+      { char: '\u1A04', latin: 'pa', name: 'Pa' },
+      { char: '\u1A05', latin: 'ba', name: 'Ba' },
+      { char: '\u1A06', latin: 'ma', name: 'Ma' },
+      { char: '\u1A07', latin: 'mpa', name: 'Mpa' },
+      { char: '\u1A08', latin: 'ta', name: 'Ta' },
+      { char: '\u1A09', latin: 'da', name: 'Da' },
+      { char: '\u1A0A', latin: 'na', name: 'Na' },
+      { char: '\u1A0B', latin: 'nra', name: 'Nra' },
+      { char: '\u1A0C', latin: 'ca', name: 'Ca' },
+      { char: '\u1A0D', latin: 'ja', name: 'Ja' },
+      { char: '\u1A0E', latin: 'nya', name: 'Nya' },
+      { char: '\u1A0F', latin: 'nca', name: 'Nca' },
+      { char: '\u1A10', latin: 'ya', name: 'Ya' },
+      { char: '\u1A11', latin: 'ra', name: 'Ra' },
+      { char: '\u1A12', latin: 'la', name: 'La' },
+      { char: '\u1A13', latin: 'wa', name: 'Wa' },
+      { char: '\u1A14', latin: 'sa', name: 'Sa' },
+      { char: '\u1A15', latin: 'a', name: 'A' },
+      { char: '\u1A16', latin: 'ha', name: 'Ha' }
+    ];
+
+    const LONTARA_VOWELS = [
+      { mark: '', vowel: 'a', name: 'Vokal A (Bawaan)', desc: 'Tanpa tanda vokal tambahan', sample: '\u1A00' },
+      { mark: '\u1A17', vowel: 'i', name: "Tetti' Riase' (I)", desc: 'Titik di atas huruf', sample: '\u1A00\u1A17' },
+      { mark: '\u1A18', vowel: 'u', name: "Tetti' Riawa (U)", desc: 'Titik di bawah huruf', sample: '\u1A00\u1A18' },
+      { mark: '\u1A19', vowel: 'e', name: "Kecce' Riolo (E)", desc: 'Tanda di sebelah kiri/depan huruf', sample: '\u1A00\u1A19' },
+      { mark: '\u1A1A', vowel: 'o', name: "Kecce' Rimunri (O)", desc: 'Tanda di sebelah kanan/belakang huruf', sample: '\u1A00\u1A1A' },
+      { mark: '\u1A1B', vowel: 'ê', name: "Kecce' Riase' (E Pepet)", desc: 'Tanda di atas huruf (bunyi ê)', sample: '\u1A00\u1A1B' }
+    ];
+
+    // 12 Kosakata Tema: Kegiatan Sehari-hari di Rumah dan di Sekolah (Jama-jamang E'sso-e'sso)
+    const TEMA_VOCAB = [
+      { indo: 'Bangun tidur', bugis: 'Moto', lontara: 'ᨆᨚᨈᨚ', icon: '🛏️', exampleBugis: 'Moto ma élé-élé.', exampleIndo: 'Saya bangun tidur pagi-pagi.' },
+      { indo: 'Mandi', bugis: 'Cemme', lontara: 'ᨌᨛᨆᨛ', icon: '🚿', exampleBugis: 'Cemme ma ri éléé.', exampleIndo: 'Saya mandi di pagi hari.' },
+      { indo: 'Makan', bugis: 'Manre', lontara: 'ᨆᨋᨙ', icon: '🍚', exampleBugis: 'Manre nanre sibawa bale.', exampleIndo: 'Makan nasi bersama ikan.' },
+      { indo: 'Minum', bugis: 'Menung', lontara: 'ᨆᨙᨊᨘ', icon: '🥛', exampleBugis: 'Menung uwai mapaccing.', exampleIndo: 'Minum air bersih.' },
+      { indo: 'Membantu orang tua', bugis: 'Mabbantu tomatoanna', lontara: 'ᨆᨅᨈᨘ ᨈᨚᨆᨈᨚᨕᨊ', icon: '🤝', exampleBugis: 'Mabbantu tomatoanna ri bolae.', exampleIndo: 'Membantu orang tua di rumah.' },
+      { indo: 'Belajar', bugis: 'Magguru', lontara: 'ᨆᨁᨘᨑᨘ', icon: '📖', exampleBugis: 'Magguru mabbaca lontara.', exampleIndo: 'Belajar membaca aksara Lontara.' },
+      { indo: 'Membaca buku', bugis: "Mabbaca bo'", lontara: 'ᨆᨅᨌ ᨅᨚ', icon: '📚', exampleBugis: "Mabbaca bo' ri perpustakaan.", exampleIndo: 'Membaca buku di perpustakaan.' },
+      { indo: 'Menulis', bugis: 'Maroki', lontara: 'ᨆᨑᨚᨀᨗ', icon: '✍️', exampleBugis: 'Maroki aksara lontara.', exampleIndo: 'Menulis aksara Lontara.' },
+      { indo: 'Bermain', bugis: 'Maccule', lontara: 'ᨆᨌᨘᨒᨙ', icon: '⚽', exampleBugis: 'Maccule sibawa silaong.', exampleIndo: 'Bermain bersama teman.' },
+      { indo: 'Membersihkan kelas', bugis: 'Mapaccingi kalasi', lontara: 'ᨆᨄᨌᨗᨂᨗ ᨀᨒᨔᨗ', icon: '🧹', exampleBugis: 'Mapaccingi kalasi élé-élé.', exampleIndo: 'Membersihkan kelas pagi-pagi.' },
+      { indo: 'Menyapu', bugis: 'Massapu', lontara: 'ᨆᨔᨄᨘ', icon: '🧽', exampleBugis: 'Massapu ri saliweng bola.', exampleIndo: 'Menyapu di halaman rumah.' },
+      { indo: 'Pergi ke sekolah', bugis: 'Lao ri sikolae', lontara: 'ᨒᨕᨚ ᨑᨗ ᨔᨗᨀᨚᨒᨕᨙ', icon: '🎒', exampleBugis: 'Lao ri sikolae sibawa marennu.', exampleIndo: 'Pergi ke sekolah dengan gembira.' }
+    ];
+
+    // Kamus Digital Lengkap (32+ entri autentik mencakup 6 kategori)
+    const BASE_DICTIONARY = [
+      // Kegiatan di rumah
+      { indo: 'Bangun tidur', bugis: 'Moto', lontara: 'ᨆᨚᨈᨚ', category: 'Kegiatan di rumah', icon: '🛏️', meaning: 'Bangun dari tidur di pagi hari.', exBugis: 'Moto ma ri éléé.', exLontara: 'ᨆᨚᨈᨚ ᨆ ᨑᨗ ᨕᨙᨒᨙᨕᨙ', exIndo: 'Saya bangun di pagi hari.' },
+      { indo: 'Mandi', bugis: 'Cemme', lontara: 'ᨌᨛᨆᨛ', category: 'Kegiatan di rumah', icon: '🚿', meaning: 'Membersihkan badan dengan air.', exBugis: 'Cemme ma ri éléé.', exLontara: 'ᨌᨛᨆᨛ ᨆ ᨑᨗ ᨕᨙᨒᨙᨕᨙ', exIndo: 'Saya mandi di pagi hari.' },
+      { indo: 'Membantu orang tua', bugis: 'Mabbantu tomatoanna', lontara: 'ᨆᨅᨈᨘ ᨈᨚᨆᨈᨚᨕᨊ', category: 'Kegiatan di rumah', icon: '🤝', meaning: 'Menolong ayah dan ibu di rumah.', exBugis: 'Mabbantu tomatoanna ri bolae.', exLontara: 'ᨆᨅᨈᨘ ᨈᨚᨆᨈᨚᨕᨊ ᨑᨗ ᨅᨚᨒᨕᨙ', exIndo: 'Membantu orang tua di rumah.' },
+      { indo: 'Menyapu', bugis: 'Massapu', lontara: 'ᨆᨔᨄᨘ', category: 'Kegiatan di rumah', icon: '🧹', meaning: 'Membersihkan lantai atau halaman memakai sapu.', exBugis: 'Massapu ri dapureng.', exLontara: 'ᨆᨔᨄᨘ ᨑᨗ ᨉᨄᨘᨑᨛ', exIndo: 'Menyapu di dapur.' },
+      { indo: 'Tidur', bugis: 'Tinro', lontara: 'ᨈᨗᨋᨚ', category: 'Kegiatan di rumah', icon: '😴', meaning: 'Beristirahat memejamkan mata di malam hari.', exBugis: 'Tinro ma ri wennie.', exLontara: 'ᨈᨗᨋᨚ ᨆ ᨑᨗ ᨓᨛᨊᨗᨕᨙ', exIndo: 'Saya tidur di malam hari.' },
+      { indo: 'Rumah', bugis: 'Bola', lontara: 'ᨅᨚᨒ', category: 'Kegiatan di rumah', icon: '🏠', meaning: 'Tempat tinggal bersama keluarga.', exBugis: 'Mapaccing bola ku.', exLontara: 'ᨆᨄᨌᨗ ᨅᨚᨒ ᨀᨘ', exIndo: 'Rumahku bersih.' },
+
+      // Kegiatan di sekolah
+      { indo: 'Belajar', bugis: 'Magguru', lontara: 'ᨆᨁᨘᨑᨘ', category: 'Kegiatan di sekolah', icon: '📖', meaning: 'Menuntut ilmu di sekolah atau rumah.', exBugis: 'Magguru basa Ugi.', exLontara: 'ᨆᨁᨘᨑᨘ ᨅᨔ ᨕᨘᨁᨗ', exIndo: 'Belajar bahasa Bugis.' },
+      { indo: 'Membaca buku', bugis: "Mabbaca bo'", lontara: 'ᨆᨅᨌ ᨅᨚ', category: 'Kegiatan di sekolah', icon: '📚', meaning: 'Melihat dan memahami isi tulisan pada buku.', exBugis: "Mabbaca bo' ri kalasi.", exLontara: 'ᨆᨅᨌ ᨅᨚ ᨑᨗ ᨀᨒᨔᨗ', exIndo: 'Membaca buku di kelas.' },
+      { indo: 'Menulis', bugis: 'Maroki', lontara: 'ᨆᨑᨚᨀᨗ', category: 'Kegiatan di sekolah', icon: '✍️', meaning: 'Membuat huruf atau angka di atas kertas.', exBugis: 'Maroki sure lontara.', exLontara: 'ᨆᨑᨚᨀᨗ ᨔᨘᨑᨛ ᨒᨚᨈᨑ', exIndo: 'Menulis tulisan Lontara.' },
+      { indo: 'Membersihkan kelas', bugis: 'Mapaccingi kalasi', lontara: 'ᨆᨄᨌᨗᨂᨗ ᨀᨒᨔᨗ', category: 'Kegiatan di sekolah', icon: '🧽', meaning: 'Merapikan dan menyapu ruang kelas.', exBugis: 'Mapaccingi kalasi sibawa silaong.', exLontara: 'ᨆᨄᨌᨗᨂᨗ ᨀᨒᨔᨗ ᨔᨗᨅᨓ ᨔᨗᨒᨕᨚ', exIndo: 'Membersihkan kelas bersama teman.' },
+      { indo: 'Pergi ke sekolah', bugis: 'Lao ri sikolae', lontara: 'ᨒᨕᨚ ᨑᨗ ᨔᨗᨀᨚᨒᨕᨙ', category: 'Kegiatan di sekolah', icon: '🏫', meaning: 'Berangkat menuju sekolah untuk belajar.', exBugis: 'Lao ri sikolae élé-élé.', exLontara: 'ᨒᨕᨚ ᨑᨗ ᨔᨗᨀᨚᨒᨕᨙ ᨕᨙᨒᨙ-ᨕᨙᨒᨙ', exIndo: 'Pergi ke sekolah pagi-pagi.' },
+      { indo: 'Guru', bugis: 'Anreguru', lontara: 'ᨕᨋᨙᨁᨘᨑᨘ', category: 'Kegiatan di sekolah', icon: '👩‍🏫', meaning: 'Pendidik yang mengajar di sekolah.', exBugis: 'Anreguru ku mabbere pangaja.', exLontara: 'ᨕᨋᨙᨁᨘᨑᨘ ᨀᨘ ᨆᨅᨙᨑᨛ ᨄᨂᨍ', exIndo: 'Guruku memberi pelajaran.' },
+
+      // Anggota keluarga
+      { indo: 'Ayah / Bapak', bugis: 'Ambo', lontara: 'ᨕᨅᨚ', category: 'Anggota keluarga', icon: '👨', meaning: 'Orang tua laki-laki.', exBugis: 'Ambo ku lao ri galung.', exLontara: 'ᨕᨅᨚ ᨀᨘ ᨒᨕᨚ ᨑᨗ ᨁᨒᨘ', exIndo: 'Ayahku pergi ke sawah.' },
+      { indo: 'Ibu', bugis: 'Indo', lontara: 'ᨕᨗᨉᨚ', category: 'Anggota keluarga', icon: '👩', meaning: 'Orang tua perempuan.', exBugis: 'Indo ku mannasu nanre.', exLontara: 'ᨕᨗᨉᨚ ᨀᨘ ᨆᨊᨔᨘ ᨊᨋᨙ', exIndo: 'Ibuku memasak nasi.' },
+      { indo: 'Kakak', bugis: 'Kaka', lontara: 'ᨀᨀ', category: 'Anggota keluarga', icon: '🧑', meaning: 'Saudara kandung yang lebih tua.', exBugis: 'Kaka ku mabbantu indo.', exLontara: 'ᨀᨀ ᨀᨘ ᨆᨅᨈᨘ ᨕᨗᨉᨚ', exIndo: 'Kakakku membantu ibu.' },
+      { indo: 'Adik', bugis: 'Anri', lontara: 'ᨕᨋᨗ', category: 'Anggota keluarga', icon: '🧒', meaning: 'Saudara kandung yang lebih muda.', exBugis: 'Anri ku maccule ri bolae.', exLontara: 'ᨕᨋᨗ ᨀᨘ ᨆᨌᨘᨒᨙ ᨑᨗ ᨅᨚᨒᨕᨙ', exIndo: 'Adikku bermain di rumah.' },
+      { indo: 'Nenek / Kakek', bugis: 'Nene', lontara: 'ᨊᨙᨊᨙ', category: 'Anggota keluarga', icon: '👵', meaning: 'Orang tua dari ayah atau ibu.', exBugis: 'Nene ku maccerita.', exLontara: 'ᨊᨙᨊᨙ ᨀᨘ ᨆᨌᨛᨑᨗᨈ', exIndo: 'Nenekku bercerita.' },
+
+      // Peralatan sekolah
+      { indo: 'Buku', bugis: "Bo'", lontara: 'ᨅᨚ', category: 'Peralatan sekolah', icon: '📘', meaning: 'Kumpulan kertas berisi tulisan untuk dibaca atau ditulis.', exBugis: "Bo' beru ku.", exLontara: 'ᨅᨚ ᨅᨙᨑᨘ ᨀᨘ', exIndo: 'Bukuku baru.' },
+      { indo: 'Pensil / Pena', bugis: 'Pattulisi', lontara: 'ᨄᨈᨘᨒᨗᨔᨗ', category: 'Peralatan sekolah', icon: '✏️', meaning: 'Alat untuk menulis.', exBugis: 'Maroki pake pattulisi.', exLontara: 'ᨆᨑᨚᨀᨗ ᨄᨀᨙ ᨄᨈᨘᨒᨗᨔᨗ', exIndo: 'Menulis memakai pensil.' },
+      { indo: 'Tas sekolah', bugis: 'Tasi sikola', lontara: 'ᨈᨔᨗ ᨔᨗᨀᨚᨒ', category: 'Peralatan sekolah', icon: '🎒', meaning: 'Wadah untuk membawa buku dan alat tulis ke sekolah.', exBugis: "Tasi sikola ku lise bo'.", exLontara: 'ᨈᨔᨗ ᨔᨗᨀᨚᨒ ᨀᨘ ᨒᨗᨔᨛ ᨅᨚ', exIndo: 'Tas sekolahku berisi buku.' },
+      { indo: 'Meja', bugis: 'Mejang', lontara: 'ᨆᨙᨍ', category: 'Peralatan sekolah', icon: '🪑', meaning: 'Perabot berkaki untuk tempat menulis atau meletakkan buku.', exBugis: "Bo' e ri yase mejang.", exLontara: 'ᨅᨚ ᨕᨙ ᨑᨗ ᨐᨔᨛ ᨆᨙᨍ', exIndo: 'Buku itu di atas meja.' },
+      { indo: 'Papan tulis', bugis: 'Papang maroki', lontara: 'ᨄᨄ ᨆᨑᨚᨀᨗ', category: 'Peralatan sekolah', icon: '📋', meaning: 'Papan di depan kelas tempat guru menulis pelajaran.', exBugis: 'Anreguru maroki ri papang maroki.', exLontara: 'ᨕᨋᨙᨁᨘᨑᨘ ᨆᨑᨚᨀᨗ ᨑᨗ ᨄᨄ ᨆᨑᨚᨀᨗ', exIndo: 'Guru menulis di papan tulis.' },
+
+      // Makanan dan minuman
+      { indo: 'Makan', bugis: 'Manre', lontara: 'ᨆᨋᨙ', category: 'Makanan dan minuman', icon: '🍽️', meaning: 'Memasukkan makanan pokok ke dalam mulut.', exBugis: 'Manre ma sibawa keluarga.', exLontara: 'ᨆᨋᨙ ᨆ ᨔᨗᨅᨓ ᨀᨙᨒᨘᨓᨑᨁ', exIndo: 'Saya makan bersama keluarga.' },
+      { indo: 'Minum', bugis: 'Menung', lontara: 'ᨆᨙᨊᨘ', category: 'Makanan dan minuman', icon: '🥤', meaning: 'Memasukkan air atau cairan ke dalam mulut.', exBugis: 'Menung uwai mapaccing.', exLontara: 'ᨆᨙᨊᨘ ᨕᨘᨓᨕᨗ ᨆᨄᨌᨗ', exIndo: 'Minum air yang bersih.' },
+      { indo: 'Nasi', bugis: 'Nanre', lontara: 'ᨊᨋᨙ', category: 'Makanan dan minuman', icon: '🍚', meaning: 'Beras yang sudah dimasak menjadi makanan pokok.', exBugis: 'Nanre mapella.', exLontara: 'ᨊᨋᨙ ᨆᨄᨛᨒ', exIndo: 'Nasi hangat.' },
+      { indo: 'Air', bugis: 'Uwai', lontara: 'ᨕᨘᨓᨕᨗ', category: 'Makanan dan minuman', icon: '💧', meaning: 'Cairan jernih untuk minum dan mandi.', exBugis: 'Menung uwai.', exLontara: 'ᨆᨙᨊᨘ ᨕᨘᨓᨕᨗ', exIndo: 'Minum air.' },
+      { indo: 'Ikan', bugis: 'Bale', lontara: 'ᨅᨒᨙ', category: 'Makanan dan minuman', icon: '🐟', meaning: 'Lauk bergizi yang hidup di air.', exBugis: 'Manre nanre sibawa bale.', exLontara: 'ᨆᨋᨙ ᨊᨋᨙ ᨔᨗᨅᨓ ᨅᨒᨙ', exIndo: 'Makan nasi bersama ikan.' },
+      { indo: 'Pisang', bugis: 'Utti', lontara: 'ᨕᨘᨈᨗ', category: 'Makanan dan minuman', icon: '🍌', meaning: 'Buah manis berwarna kuning jika matang.', exBugis: 'Manre utti matasak.', exLontara: 'ᨆᨋᨙ ᨕᨘᨈᨗ ᨆᨈᨔ', exIndo: 'Makan pisang matang.' },
+
+      // Aktivitas sehari-hari
+      { indo: 'Bermain', bugis: 'Maccule', lontara: 'ᨆᨌᨘᨒᨙ', category: 'Aktivitas sehari-hari', icon: '⚽', meaning: 'Melakukan kegiatan yang menyenangkan bersama teman.', exBugis: 'Maccule ri lapangan.', exLontara: 'ᨆᨌᨘᨒᨙ ᨑᨗ ᨒᨄᨂ', exIndo: 'Bermain di lapangan.' },
+      { indo: 'Berjalan', bugis: 'Jokka', lontara: 'ᨍᨚᨀ', category: 'Aktivitas sehari-hari', icon: '🚶', meaning: 'Melangkahkan kaki dari satu tempat ke tempat lain.', exBugis: 'Jokka lao ri sikolae.', exLontara: 'ᨍᨚᨀ ᨒᨕᨚ ᨑᨗ ᨔᨗᨀᨚᨒᨕᨙ', exIndo: 'Berjalan pergi ke sekolah.' },
+      { indo: 'Berbicara', bugis: 'Mabbicara', lontara: 'ᨆᨅᨗᨌᨑ', category: 'Aktivitas sehari-hari', icon: '🗣️', meaning: 'Mengucapkan kata-kata untuk berkomunikasi.', exBugis: 'Mabbicara basa Ugi.', exLontara: 'ᨆᨅᨗᨌᨑ ᨅᨔ ᨕᨘᨁᨗ', exIndo: 'Berbicara bahasa Bugis.' },
+      { indo: 'Mendengar', bugis: 'Mengkalinga', lontara: 'ᨆᨛᨀᨒᨗᨂ', category: 'Aktivitas sehari-hari', icon: '👂', meaning: 'Menangkap bunyi atau nasihat dengan telinga.', exBugis: 'Mengkalinga pangaja na guru.', exLontara: 'ᨆᨛᨀᨒᨗᨂ ᨄᨂᨍ ᨊ ᨁᨘᨑᨘ', exIndo: 'Mendengarkan nasihat guru.' }
+    ];
+
+    // Kamus Verifikasi Transliterasi Khusus & Ambiguitas
+    const VERIFIED_WORD_MAP = {
+      'manre': { lontara: 'ᨆᨋᨙ', ambiguous: false, note: 'Kosakata baku terverifikasi: "manre" (makan).' },
+      'nanre': { lontara: 'ᨊᨋᨙ', ambiguous: false, note: 'Kosakata baku terverifikasi: "nanre" (nasi).' },
+      'anre': { lontara: 'ᨕᨋᨙ', ambiguous: false, note: 'Kosakata baku terverifikasi: "anre" (makanan).' },
+      'anreguru': { lontara: 'ᨕᨋᨙᨁᨘᨑᨘ', ambiguous: false, note: 'Kosakata baku terverifikasi: "anreguru" (guru).' },
+      'tinro': { lontara: 'ᨈᨗᨋᨚ', ambiguous: false, note: 'Kosakata baku terverifikasi: "tinro" (tidur).' },
+      'anri': { lontara: 'ᨕᨋᨗ', ambiguous: false, note: 'Kosakata baku terverifikasi: "anri" (adik).' },
+      'mappasituru': { lontara: 'ᨆᨄᨔᨗᨈᨘᨑᨘ', ambiguous: false, note: 'Nama aplikasi: MAPPASITURU (mempersatukan/menyelaraskan).' },
+      'moto': { lontara: 'ᨆᨚᨈᨚ', ambiguous: false, note: 'Kosakata baku: "moto" (bangun tidur).' },
+      'cemme': { lontara: 'ᨌᨛᨆᨛ', ambiguous: false, note: 'Kosakata baku: "cemme" (mandi).' },
+      'menung': { lontara: 'ᨆᨙᨊᨘ', ambiguous: true, alternatives: ['menung (minum)', 'menu (menu/daftar)', 'menung (merenung)'], note: 'Konsonan akhir "ng" tidak ditulis dalam Aksara Lontara tradisional.' },
+      'mabbantu': { lontara: 'ᨆᨅᨈᨘ', ambiguous: true, alternatives: ['mabbantu (membantu)', 'mabatu (membatu)'], note: 'Konsonan rangkap dan sengau sebelum konsonan disederhanakan dalam Lontara.' },
+      'tomatoanna': { lontara: 'ᨈᨚᨆᨈᨚᨕᨊ', ambiguous: false, note: 'Kosakata baku: "tomatoanna" (orang tuanya).' },
+      'magguru': { lontara: 'ᨆᨁᨘᨑᨘ', ambiguous: false, note: 'Kosakata baku: "magguru" (belajar).' },
+      'mabbaca': { lontara: 'ᨆᨅᨌ', ambiguous: false, note: 'Kosakata baku: "mabbaca" (membaca).' },
+      'bo': { lontara: 'ᨅᨚ', ambiguous: true, alternatives: ["bo' (buku)", 'bo (kain/bau)', 'bong'], note: 'Hentian glotal (\') di akhir kata tidak ditulis dalam Aksara Lontara.' },
+      "bo'": { lontara: 'ᨅᨚ', ambiguous: true, alternatives: ["bo' (buku)", 'bo', 'bong'], note: 'Hentian glotal (\') di akhir kata tidak ditulis dalam Aksara Lontara.' },
+      'maroki': { lontara: 'ᨆᨑᨚᨀᨗ', ambiguous: false, note: 'Kosakata baku: "maroki" (menulis).' },
+      'maccule': { lontara: 'ᨆᨌᨘᨒᨙ', ambiguous: false, note: 'Kosakata baku: "maccule" (bermain).' },
+      'mapaccingi': { lontara: 'ᨆᨄᨌᨗᨂᨗ', ambiguous: false, note: 'Kosakata baku: "mapaccingi" (membersihkan).' },
+      'kalasi': { lontara: 'ᨀᨒᨔᨗ', ambiguous: false, note: 'Kosakata baku: "kalasi" (kelas).' },
+      'massapu': { lontara: 'ᨆᨔᨄᨘ', ambiguous: false, note: 'Kosakata baku: "massapu" (menyapu).' },
+      'lao': { lontara: 'ᨒᨕᨚ', ambiguous: false, note: 'Kosakata baku: "lao" (pergi).' },
+      'ri': { lontara: 'ᨑᨗ', ambiguous: false, note: 'Kata depan: "ri" (di / ke).' },
+      'sikolae': { lontara: 'ᨔᨗᨀᨚᨒᨕᨙ', ambiguous: false, note: 'Kosakata baku: "sikolae" (sekolah itu).' },
+      'bala': { lontara: 'ᨅᨒ', ambiguous: true, alternatives: ['bala (musibah/bencana)', 'balang (empang/tambak)', 'balaq (balok/batas)'], note: 'Suku kata terakhir tidak menuliskan konsonan mati (-ng / -q), sehingga dapat dibaca bala, balang, atau balaq.' },
+      'balang': { lontara: 'ᨅᨒ', ambiguous: true, alternatives: ['bala (musibah)', 'balang (tambak)', 'balaq'], note: 'Akhiran -ng tidak ditulis dalam Aksara Lontara.' },
+      'balaq': { lontara: 'ᨅᨒ', ambiguous: true, alternatives: ['bala (musibah)', 'balang (tambak)', 'balaq'], note: 'Akhiran glotal -q tidak ditulis dalam Aksara Lontara.' },
+      'lontara': { lontara: 'ᨒᨚᨈᨑ', ambiguous: true, alternatives: ['lontara (aksara/naskah Bugis)', 'lotara'], note: 'Konsonan sengau "n" sebelum "t" tidak ditulis secara terpisah dalam Lontara tradisional.' },
+      'bola': { lontara: 'ᨅᨚᨒ', ambiguous: true, alternatives: ['bola (rumah)', 'bolang', 'bolaq'], note: 'Akhiran terbuka dapat memiliki variasi pembacaan bergantung konteks.' }
+    };
+
+    const IKTP_ITEMS = [
+      'Murid mampu mengenali 23 huruf dasar Aksara Lontara.',
+      "Murid mampu mengenali dan menggunakan tanda vokal (ana' sure').",
+      'Murid mampu membaca kosakata sederhana dalam Aksara Lontara.',
+      'Murid mampu membaca kalimat sederhana berbahasa Bugis.',
+      'Murid mampu menyalin huruf dan kosakata menggunakan Aksara Lontara.',
+      'Murid mampu menulis kalimat sederhana menggunakan Aksara Lontara.',
+      'Murid mampu mengenali kosakata kegiatan sehari-hari dalam Bahasa Bugis.'
+    ];
+
+    const MENU_ITEMS = [
+      { id: 'beranda', title: 'Beranda', subtitle: 'Halaman Utama', icon: '🏠', color: 'from-orange-500 to-amber-500' },
+      { id: 'tema', title: 'Tema Pembelajaran', subtitle: "jama-jamang e'sso-e'sso", icon: '🌞', color: 'from-amber-500 to-yellow-500' },
+      { id: 'cptp', title: 'Capaian & Tujuan', subtitle: 'CP, TP & Indikator', icon: '🎯', color: 'from-orange-600 to-orange-400' },
+      { id: 'profil', title: 'Profil Pengembang', subtitle: 'Andi Akbar, S.Pd., Gr., M.Pd.', icon: '👨‍🏫', color: 'from-amber-600 to-orange-500' },
+      { id: 'materi', title: 'Materi Pembelajaran', subtitle: '9 Bab Bahasa & Lontara', icon: '📚', color: 'from-orange-500 to-red-400' },
+      { id: 'latin2lontara', title: 'Latin → Lontara', subtitle: 'Konversi Teks Fonetik', icon: '🔄', color: 'from-amber-500 to-orange-500' },
+      { id: 'lontara2latin', title: 'Lontara → Latin', subtitle: 'Papan Ketik Virtual', icon: '⌨️', color: 'from-yellow-500 to-amber-500' },
+      { id: 'kamus', title: 'Kamus Bahasa Bugis', subtitle: '6 Kategori Bergambar', icon: '📖', color: 'from-orange-500 to-amber-400' },
+      { id: 'menulis', title: 'Latihan Menulis', subtitle: 'Kanvas Interaktif Lontara', icon: '✍️', color: 'from-amber-600 to-yellow-500' },
+      { id: 'permainan', title: 'Permainan', subtitle: 'Cocokkan 3 Unsur', icon: '🎮', color: 'from-orange-600 to-amber-500' },
+      { id: 'kuis', title: 'Kuis Interaktif', subtitle: '7 Tipe Soal Evaluasi', icon: '🏆', color: 'from-yellow-500 to-orange-500' },
+      { id: 'progres', title: 'Progres Belajar', subtitle: 'Rapor & Lencana Murid', icon: '📊', color: 'from-emerald-500 to-teal-600' },
+      { id: 'guru', title: 'Mode Guru', subtitle: 'Kelola Kata & Foto', icon: '👩‍🏫', color: 'from-stone-700 to-stone-600' }
+    ];
+
+    // 12 Kosakata Bawaan Tema: Kegiatan Sehari-hari di Rumah dan di Sekolah (Jama-jamang E'sso-e'sso)
+    const DEFAULT_TEMA_VOCAB = [
+      { id: 't1', isTema: true, category: 'Kegiatan di rumah', indo: 'Bangun tidur', bugis: 'Moto', lontara: 'ᨆᨚᨈᨚ', icon: '🛏️', meaning: 'Bangun dari tidur di pagi hari.', exBugis: 'Moto ma élé-élé.', exLontara: 'ᨆᨚᨈᨚ ᨆ ᨕᨙᨒᨙ-ᨕᨙᨒᨙ', exIndo: 'Saya bangun tidur pagi-pagi.' },
+      { id: 't2', isTema: true, category: 'Kegiatan di rumah', indo: 'Mandi', bugis: 'Cemme', lontara: 'ᨌᨛᨆᨛ', icon: '🚿', meaning: 'Membersihkan badan dengan air.', exBugis: 'Cemme ma ri éléé.', exLontara: 'ᨌᨛᨆᨛ ᨆ ᨑᨗ ᨕᨙᨒᨙᨕᨙ', exIndo: 'Saya mandi di pagi hari.' },
+      { id: 't3', isTema: true, category: 'Makanan dan minuman', indo: 'Makan', bugis: 'Manre', lontara: 'ᨆᨋᨙ', icon: '🍚', meaning: 'Memasukkan makanan pokok ke dalam mulut.', exBugis: 'Manre nanre sibawa bale.', exLontara: 'ᨆᨋᨙ ᨊᨋᨙ ᨔᨗᨅᨓ ᨅᨒᨙ', exIndo: 'Makan nasi bersama ikan.' },
+      { id: 't4', isTema: true, category: 'Makanan dan minuman', indo: 'Minum', bugis: 'Menung', lontara: 'ᨆᨙᨊᨘ', icon: '🥛', meaning: 'Memasukkan air atau cairan ke dalam mulut.', exBugis: 'Menung uwai mapaccing.', exLontara: 'ᨆᨙᨊᨘ ᨕᨘᨓᨕᨗ ᨆᨄᨌᨗ', exIndo: 'Minum air bersih.' },
+      { id: 't5', isTema: true, category: 'Kegiatan di rumah', indo: 'Membantu orang tua', bugis: 'Mabbantu tomatoanna', lontara: 'ᨆᨅᨈᨘ ᨈᨚᨆᨈᨚᨕᨊ', icon: '🤝', meaning: 'Menolong ayah dan ibu di rumah.', exBugis: 'Mabbantu tomatoanna ri bolae.', exLontara: 'ᨆᨅᨈᨘ ᨈᨚᨆᨈᨚᨕᨊ ᨑᨗ ᨅᨚᨒᨕᨙ', exIndo: 'Membantu orang tua di rumah.' },
+      { id: 't6', isTema: true, category: 'Kegiatan di sekolah', indo: 'Belajar', bugis: 'Magguru', lontara: 'ᨆᨁᨘᨑᨘ', icon: '📖', meaning: 'Menuntut ilmu di sekolah atau rumah.', exBugis: 'Magguru mabbaca lontara.', exLontara: 'ᨆᨁᨘᨑᨘ ᨆᨅᨌ ᨒᨚᨈᨑ', exIndo: 'Belajar membaca aksara Lontara.' },
+      { id: 't7', isTema: true, category: 'Kegiatan di sekolah', indo: 'Membaca buku', bugis: "Mabbaca bo'", lontara: 'ᨆᨅᨌ ᨅᨚ', icon: '📚', meaning: 'Melihat dan memahami isi tulisan pada buku.', exBugis: "Mabbaca bo' ri kalasi.", exLontara: 'ᨆᨅᨌ ᨅᨚ ᨑᨗ ᨀᨒᨔᨗ', exIndo: 'Membaca buku di kelas.' },
+      { id: 't8', isTema: true, category: 'Kegiatan di sekolah', indo: 'Menulis', bugis: 'Maroki', lontara: 'ᨆᨑᨚᨀᨗ', icon: '✍️', meaning: 'Membuat huruf atau angka di atas kertas.', exBugis: 'Maroki aksara lontara.', exLontara: 'ᨆᨑᨚᨀᨗ ᨕᨀᨔᨑ ᨒᨚᨈᨑ', exIndo: 'Menulis aksara Lontara.' },
+      { id: 't9', isTema: true, category: 'Aktivitas sehari-hari', indo: 'Bermain', bugis: 'Maccule', lontara: 'ᨆᨌᨘᨒᨙ', icon: '⚽', meaning: 'Melakukan kegiatan yang menyenangkan bersama teman.', exBugis: 'Maccule sibawa silaong.', exLontara: 'ᨆᨌᨘᨒᨙ ᨔᨗᨅᨓ ᨔᨗᨒᨕᨚ', exIndo: 'Bermain bersama teman.' },
+      { id: 't10', isTema: true, category: 'Kegiatan di sekolah', indo: 'Membersihkan kelas', bugis: 'Mapaccingi kalasi', lontara: 'ᨆᨄᨌᨗᨂᨗ ᨀᨒᨔᨗ', icon: '🧹', meaning: 'Merapikan dan menyapu ruang kelas.', exBugis: 'Mapaccingi kalasi élé-élé.', exLontara: 'ᨆᨄᨌᨗᨂᨗ ᨀᨒᨔᨗ ᨕᨙᨒᨙ-ᨕᨙᨒᨙ', exIndo: 'Membersihkan kelas pagi-pagi.' },
+      { id: 't11', isTema: true, category: 'Kegiatan di rumah', indo: 'Menyapu', bugis: 'Massapu', lontara: 'ᨆᨔᨄᨘ', icon: '🧽', meaning: 'Membersihkan lantai atau halaman memakai sapu.', exBugis: 'Massapu ri saliweng bola.', exLontara: 'ᨆᨔᨄᨘ ᨑᨗ ᨔᨒᨗᨓᨛ ᨅᨚᨒ', exIndo: 'Menyapu di halaman rumah.' },
+      { id: 't12', isTema: true, category: 'Kegiatan di sekolah', indo: 'Pergi ke sekolah', bugis: 'Lao ri sikolae', lontara: 'ᨒᨕᨚ ᨑᨗ ᨔᨗᨀᨚᨒᨕᨙ', icon: '🎒', meaning: 'Berangkat menuju sekolah untuk belajar.', exBugis: 'Lao ri sikolae sibawa marennu.', exLontara: 'ᨒᨕᨚ ᨑᨗ ᨔᨗᨀᨚᨒᨕᨙ ᨔᨗᨅᨓ ᨆᨑᨛᨊᨘ', exIndo: 'Pergi ke sekolah dengan gembira.' }
+    ];
+
+    // Kamus Digital Bawaan Lengkap (mencakup 6 kategori)
+    const DEFAULT_EXTRA_DICTIONARY = [
+      // Kegiatan di rumah
+      { id: 'd1', isTema: false, indo: 'Tidur', bugis: 'Tinro', lontara: 'ᨈᨗᨋᨚ', category: 'Kegiatan di rumah', icon: '😴', meaning: 'Beristirahat memejamkan mata di malam hari.', exBugis: 'Tinro ma ri wennie.', exLontara: 'ᨈᨗᨋᨚ ᨆ ᨑᨗ ᨓᨛᨊᨗᨕᨙ', exIndo: 'Saya tidur di malam hari.' },
+      { id: 'd2', isTema: false, indo: 'Rumah', bugis: 'Bola', lontara: 'ᨅᨚᨒ', category: 'Kegiatan di rumah', icon: '🏠', meaning: 'Tempat tinggal bersama keluarga.', exBugis: 'Mapaccing bola ku.', exLontara: 'ᨆᨄᨌᨗ ᨅᨚᨒ ᨀᨘ', exIndo: 'Rumahku bersih.' },
+
+      // Kegiatan di sekolah
+      { id: 'd3', isTema: false, indo: 'Guru', bugis: 'Anreguru', lontara: 'ᨕᨋᨙᨁᨘᨑᨘ', category: 'Kegiatan di sekolah', icon: '👩‍🏫', meaning: 'Pendidik yang mengajar di sekolah.', exBugis: 'Anreguru ku mabbere pangaja.', exLontara: 'ᨕᨋᨙᨁᨘᨑᨘ ᨀᨘ ᨆᨅᨙᨑᨛ ᨄᨂᨍ', exIndo: 'Guruku memberi pelajaran.' },
+
+      // Anggota keluarga
+      { id: 'd4', isTema: false, indo: 'Ayah / Bapak', bugis: 'Ambo', lontara: 'ᨕᨅᨚ', category: 'Anggota keluarga', icon: '👨', meaning: 'Orang tua laki-laki.', exBugis: 'Ambo ku lao ri galung.', exLontara: 'ᨕᨅᨚ ᨀᨘ ᨒᨕᨚ ᨑᨗ ᨁᨒᨘ', exIndo: 'Ayahku pergi ke sawah.' },
+      { id: 'd5', isTema: false, indo: 'Ibu', bugis: 'Indo', lontara: 'ᨕᨗᨉᨚ', category: 'Anggota keluarga', icon: '👩', meaning: 'Orang tua perempuan.', exBugis: 'Indo ku mannasu nanre.', exLontara: 'ᨕᨗᨉᨚ ᨀᨘ ᨆᨊᨔᨘ ᨊᨋᨙ', exIndo: 'Ibuku memasak nasi.' },
+      { id: 'd6', isTema: false, indo: 'Kakak', bugis: 'Kaka', lontara: 'ᨀᨀ', category: 'Anggota keluarga', icon: '🧑', meaning: 'Saudara kandung yang lebih tua.', exBugis: 'Kaka ku mabbantu indo.', exLontara: 'ᨀᨀ ᨀᨘ ᨆᨅᨈᨘ ᨕᨗᨉᨚ', exIndo: 'Kakakku membantu ibu.' },
+      { id: 'd7', isTema: false, indo: 'Adik', bugis: 'Anri', lontara: 'ᨕᨋᨗ', category: 'Anggota keluarga', icon: '🧒', meaning: 'Saudara kandung yang lebih muda.', exBugis: 'Anri ku maccule ri bolae.', exLontara: 'ᨕᨋᨗ ᨀᨘ ᨆᨌᨘᨒᨙ ᨑᨗ ᨅᨚᨒᨕᨙ', exIndo: 'Adikku bermain di rumah.' },
+      { id: 'd8', isTema: false, indo: 'Nenek / Kakek', bugis: 'Nene', lontara: 'ᨊᨙᨊᨙ', category: 'Anggota keluarga', icon: '👵', meaning: 'Orang tua dari ayah atau ibu.', exBugis: 'Nene ku maccerita.', exLontara: 'ᨊᨙᨊᨙ ᨀᨘ ᨆᨌᨛᨑᨗᨈ', exIndo: 'Nenekku bercerita.' },
+
+      // Peralatan sekolah
+      { id: 'd9', isTema: false, indo: 'Buku', bugis: "Bo'", lontara: 'ᨅᨚ', category: 'Peralatan sekolah', icon: '📘', meaning: 'Kumpulan kertas berisi tulisan untuk dibaca atau ditulis.', exBugis: "Bo' beru ku.", exLontara: 'ᨅᨚ ᨅᨙᨑᨘ ᨀᨘ', exIndo: 'Bukuku baru.' },
+      { id: 'd10', isTema: false, indo: 'Pensil / Pena', bugis: 'Pattulisi', lontara: 'ᨄᨈᨘᨒᨗᨔᨗ', category: 'Peralatan sekolah', icon: '✏️', meaning: 'Alat untuk menulis.', exBugis: 'Maroki pake pattulisi.', exLontara: 'ᨆᨑᨚᨀᨗ ᨄᨀᨙ ᨄᨈᨘᨒᨗᨔᨗ', exIndo: 'Menulis memakai pensil.' },
+      { id: 'd11', isTema: false, indo: 'Tas sekolah', bugis: 'Tasi sikola', lontara: 'ᨈᨔᨗ ᨔᨗᨀᨚᨒ', category: 'Peralatan sekolah', icon: '🎒', meaning: 'Wadah untuk membawa buku dan alat tulis ke sekolah.', exBugis: "Tasi sikola ku lise bo'.", exLontara: 'ᨈᨔᨗ ᨔᨗᨀᨚᨒ ᨀᨘ ᨒᨗᨔᨛ ᨅᨚ', exIndo: 'Tas sekolahku berisi buku.' },
+      { id: 'd12', isTema: false, indo: 'Meja', bugis: 'Mejang', lontara: 'ᨆᨙᨍ', category: 'Peralatan sekolah', icon: '🪑', meaning: 'Perabot berkaki untuk tempat menulis atau meletakkan buku.', exBugis: "Bo' e ri yase mejang.", exLontara: 'ᨅᨚ ᨕᨙ ᨑᨗ ᨐᨔᨛ ᨆᨙᨍ', exIndo: 'Buku itu di atas meja.' },
+      { id: 'd13', isTema: false, indo: 'Papan tulis', bugis: 'Papang maroki', lontara: 'ᨄᨄ ᨆᨑᨚᨀᨗ', category: 'Peralatan sekolah', icon: '📋', meaning: 'Papan di depan kelas tempat guru menulis pelajaran.', exBugis: 'Anreguru maroki ri papang maroki.', exLontara: 'ᨕᨋᨙᨁᨘᨑᨘ ᨆᨑᨚᨀᨗ ᨑᨗ ᨄᨄ ᨆᨑᨚᨀᨗ', exIndo: 'Guru menulis di papan tulis.' },
+
+      // Makanan dan minuman
+      { id: 'd14', isTema: false, indo: 'Nasi', bugis: 'Nanre', lontara: 'ᨊᨋᨙ', category: 'Makanan dan minuman', icon: '🍚', meaning: 'Beras yang sudah dimasak menjadi makanan pokok.', exBugis: 'Nanre mapella.', exLontara: 'ᨊᨋᨙ ᨆᨄᨛᨒ', exIndo: 'Nasi hangat.' },
+      { id: 'd15', isTema: false, indo: 'Air', bugis: 'Uwai', lontara: 'ᨕᨘᨓᨕᨗ', category: 'Makanan dan minuman', icon: '💧', meaning: 'Cairan jernih untuk minum dan mandi.', exBugis: 'Menung uwai.', exLontara: 'ᨆᨙᨊᨘ ᨕᨘᨓᨕᨗ', exIndo: 'Minum air.' },
+      { id: 'd16', isTema: false, indo: 'Ikan', bugis: 'Bale', lontara: 'ᨅᨒᨙ', category: 'Makanan dan minuman', icon: '🐟', meaning: 'Lauk bergizi yang hidup di air.', exBugis: 'Manre nanre sibawa bale.', exLontara: 'ᨆᨋᨙ ᨊᨋᨙ ᨔᨗᨅᨓ ᨅᨒᨙ', exIndo: 'Makan nasi bersama ikan.' },
+      { id: 'd17', isTema: false, indo: 'Pisang', bugis: 'Utti', lontara: 'ᨕᨘᨈᨗ', category: 'Makanan dan minuman', icon: '🍌', meaning: 'Buah manis berwarna kuning jika matang.', exBugis: 'Manre utti matasak.', exLontara: 'ᨆᨋᨙ ᨕᨘᨈᨗ ᨆᨈᨔ', exIndo: 'Makan pisang matang.' },
+
+      // Aktivitas sehari-hari
+      { id: 'd18', isTema: false, indo: 'Berjalan', bugis: 'Jokka', lontara: 'ᨍᨚᨀ', category: 'Aktivitas sehari-hari', icon: '🚶', meaning: 'Melangkahkan kaki dari satu tempat ke tempat lain.', exBugis: 'Jokka lao ri sikolae.', exLontara: 'ᨍᨚᨀ ᨒᨕᨚ ᨑᨗ ᨔᨗᨀᨚᨒᨕᨙ', exIndo: 'Berjalan pergi ke sekolah.' },
+      { id: 'd19', isTema: false, indo: 'Berbicara', bugis: 'Mabbicara', lontara: 'ᨆᨅᨗᨌᨑ', category: 'Aktivitas sehari-hari', icon: '🗣️', meaning: 'Mengucapkan kata-kata untuk berkomunikasi.', exBugis: 'Mabbicara basa Ugi.', exLontara: 'ᨆᨅᨗᨌᨑ ᨅᨔ ᨕᨘᨁᨗ', exIndo: 'Berbicara bahasa Bugis.' },
+      { id: 'd20', isTema: false, indo: 'Mendengar', bugis: 'Mengkalinga', lontara: 'ᨆᨛᨀᨒᨗᨂ', category: 'Aktivitas sehari-hari', icon: '👂', meaning: 'Menangkap bunyi atau nasihat dengan telinga.', exBugis: 'Mengkalinga pangaja na guru.', exLontara: 'ᨆᨛᨀᨒᨗᨂ ᨄᨂᨍ ᨊ ᨁᨘᨑᨘ', exIndo: 'Mendengarkan nasihat guru.' }
+    ];
+
+    function buildDefaultMasterVocabulary() {
+      return JSON.parse(JSON.stringify([...DEFAULT_TEMA_VOCAB, ...DEFAULT_EXTRA_DICTIONARY]));
+    }
+
+    /*****************************************************************
+     * 2. MANAJEMEN STATE & PENYIMPANAN LOKAL (LOCALSTORAGE)
+     *****************************************************************/
+    const STORAGE_KEY = 'MAPPASITURU_APP_STATE_V2';
+
+    let appState = {
+      studentName: 'Murid SD Hebat',
+      studentClass: 'Kelas 3 SD',
+      writingCompleted: 0,
+      quizBestScore: 0,
+      quizHistory: [],
+      gamesCompleted: 0,
+      materiRead: [0],
+      iktpChecked: [false, false, false, false, false, false, false],
+      heroBannerDataUrl: '',
+      devPhotoDataUrl: '',
+      masterVocabulary: null,
+      speechRate: 0.9
+    };
+
+    let isTeacherUnlocked = false;
+    let currentPage = 'beranda';
+
+    function getMasterVocabulary() {
+      if (!Array.isArray(appState.masterVocabulary) || appState.masterVocabulary.length === 0) {
+        appState.masterVocabulary = buildDefaultMasterVocabulary();
+      }
+      return appState.masterVocabulary;
+    }
+
+    function getTemaVocabulary() {
+      const all = getMasterVocabulary();
+      const temaList = all.filter(item => item.isTema);
+      return temaList.length > 0 ? temaList : all.slice(0, 12);
+    }
+
+    function loadAppState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState = { ...appState, ...parsed };
+        }
+        // Migrasi jika belum punya masterVocabulary
+        if (!Array.isArray(appState.masterVocabulary) || appState.masterVocabulary.length === 0) {
+          appState.masterVocabulary = buildDefaultMasterVocabulary();
+          if (Array.isArray(appState.customVocab) && appState.customVocab.length > 0) {
+            appState.customVocab.forEach((cv, i) => {
+              appState.masterVocabulary.unshift({
+                id: 'migrated_' + i + '_' + Date.now(),
+                isTema: false,
+                indo: cv.indo,
+                bugis: cv.bugis,
+                lontara: cv.lontara,
+                category: cv.category || 'Aktivitas sehari-hari',
+                icon: cv.icon || '⭐',
+                meaning: cv.meaning || cv.indo,
+                exBugis: cv.exBugis || '',
+                exLontara: cv.exLontara || '',
+                exIndo: cv.exIndo || ''
+              });
+            });
+          }
+        }
+      } catch (e) {
+        console.warn('Gagal memuat penyimpanan lokal:', e);
+        appState.masterVocabulary = buildDefaultMasterVocabulary();
+      }
+    }
+
+    function saveAppState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        showToast('Penyimpanan penuh (ukuran foto mungkin terlalu besar).', '⚠️');
+      }
+      // Kirim perubahan kosakata & foto ke penyimpanan cloud agar terbaca di perangkat lain
+      if (typeof window.pushSharedDataToCloud === 'function') {
+        window.pushSharedDataToCloud({
+          masterVocabulary: getMasterVocabulary(),
+          heroBannerDataUrl: appState.heroBannerDataUrl || '',
+          devPhotoDataUrl: appState.devPhotoDataUrl || ''
+        });
+      }
+    }
+
+    window.applyCloudSharedData = function(data) {
+      let changed = false;
+      if (Array.isArray(data.masterVocabulary) && data.masterVocabulary.length > 0) {
+        appState.masterVocabulary = data.masterVocabulary;
+        changed = true;
+      }
+      if (typeof data.heroBannerDataUrl === 'string' && data.heroBannerDataUrl !== appState.heroBannerDataUrl) {
+        appState.heroBannerDataUrl = data.heroBannerDataUrl;
+        changed = true;
+      }
+      if (typeof data.devPhotoDataUrl === 'string' && data.devPhotoDataUrl !== appState.devPhotoDataUrl) {
+        appState.devPhotoDataUrl = data.devPhotoDataUrl;
+        changed = true;
+      }
+      if (changed) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+        } catch (e) {}
+        applySavedImagesToUI();
+        syncAllVocabularyViews();
+        showToast('Data terbaru berhasil disinkronkan dari perangkat lain!', '☁️');
+      }
+    };
+
+    /*****************************************************************
+     * 3. UTILITAS NAVIGASI, TOAST, DAN AUDIO (WEB SPEECH API)
+     *****************************************************************/
+    function showToast(message, icon = '✨') {
+      const box = document.getElementById('toastBox');
+      const msgEl = document.getElementById('toastMessage');
+      const iconEl = document.getElementById('toastIcon');
+      if (!box || !msgEl || !iconEl) return;
+      msgEl.textContent = message;
+      iconEl.textContent = icon;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3200);
+    }
+
+    function navigateTo(pageId) {
+      currentPage = pageId;
+      document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) {
+        target.classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+      // Tutup drawer jika terbuka
+      const drawer = document.getElementById('navDrawer');
+      if (drawer && !drawer.classList.contains('translate-x-full')) {
+        toggleDrawerMenu();
+      }
+      // Inisialisasi konten saat halaman dibuka
+      if (pageId === 'tema') {
+        renderTemaVocabGrid();
+        renderTemaActivity();
+      } else if (pageId === 'cptp') {
+        renderIktpList();
+      } else if (pageId === 'materi') {
+        renderMateriPage(currentMateriIdx);
+      } else if (pageId === 'kamus') {
+        filterKamus();
+      } else if (pageId === 'menulis') {
+        setTimeout(() => {
+          resizeWritingCanvas();
+          drawWritingCanvas();
+        }, 80);
+      } else if (pageId === 'permainan') {
+        if (!gameState.activeItems || gameState.activeItems.length === 0) {
+          startNewMatchingGame();
+        }
+      } else if (pageId === 'kuis') {
+        if (!quizState.questions || quizState.questions.length === 0) {
+          startNewQuiz();
+        }
+      } else if (pageId === 'progres') {
+        renderProgressPage();
+      } else if (pageId === 'guru') {
+        renderGuruVocabTable();
+        updateGuruStudentSummary();
+      }
+    }
+
+    function toggleDrawerMenu() {
+      const drawer = document.getElementById('navDrawer');
+      const overlay = document.getElementById('navDrawerOverlay');
+      if (!drawer || !overlay) return;
+      const isClosed = drawer.classList.contains('translate-x-full');
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        overlay.classList.remove('hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        overlay.classList.add('hidden');
+      }
+    }
+
+    function updateSpeechRate(val) {
+      appState.speechRate = parseFloat(val) || 0.9;
+      const globalSel = document.getElementById('globalSpeechRate');
+      if (globalSel) globalSel.value = String(appState.speechRate);
+      saveAppState();
+      showToast('Kecepatan suara diubah.', '🔊');
+    }
+
+    function speakBugis(text) {
+      if (!text) return;
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser ini belum mendukung sintesis suara otomatis.', 'ℹ️');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'id-ID';
+        utter.rate = appState.speechRate || 0.9;
+        utter.pitch = 1.05;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        showToast('Tidak dapat memutar suara saat ini.', 'ℹ️');
+      }
+    }
+
+    function renderHomeAndDrawerMenus() {
+      const homeGrid = document.getElementById('homeMenuGrid');
+      const drawerList = document.getElementById('drawerMenuList');
+      if (homeGrid) {
+        homeGrid.innerHTML = MENU_ITEMS.map(item => `
+          <button onclick="${item.id === 'guru' ? 'openTeacherLoginModal()' : `navigateTo('${item.id}')`}"
+            class="btn-bounce bg-white rounded-3xl p-4 shadow-md border-2 border-orange-200 hover:border-[#F57C00] text-left flex flex-col gap-2">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-br ${item.color} flex items-center justify-center text-2xl text-white shadow">
+              ${item.icon}
+            </div>
+            <div>
+              <h3 class="font-bold text-sm sm:text-base text-[#5D4037] leading-tight">${item.title}</h3>
+              <p class="text-[11px] sm:text-xs text-[#5D4037]/75 font-semibold mt-0.5 line-clamp-1">${item.subtitle}</p>
+            </div>
+          </button>
+        `).join('');
+      }
+      if (drawerList) {
+        drawerList.innerHTML = MENU_ITEMS.map((item, idx) => `
+          <button onclick="${item.id === 'guru' ? 'openTeacherLoginModal()' : `navigateTo('${item.id}')`}"
+            class="w-full flex items-center gap-3 px-3 py-2.5 rounded-2xl hover:bg-[#FFF3E0] text-left transition">
+            <span class="w-9 h-9 rounded-xl bg-gradient-to-br ${item.color} flex items-center justify-center text-lg text-white flex-shrink-0">${item.icon}</span>
+            <div class="min-w-0 flex-1">
+              <p class="font-bold text-sm text-[#5D4037] truncate">${idx + 1}. ${item.title}</p>
+              <p class="text-[11px] text-[#5D4037]/70 truncate">${item.subtitle}</p>
+            </div>
+          </button>
+        `).join('');
+      }
+    }
+
+    function applySavedImagesToUI() {
+      // Banner Utama
+      const customBanner = document.getElementById('customHeroBannerImg');
+      const defaultBanner = document.getElementById('defaultHeroIllustration');
+      const guruPrevBanner = document.getElementById('guruPreviewBanner');
+      const guruPrevBannerEmpty = document.getElementById('guruPreviewBannerEmpty');
+      if (appState.heroBannerDataUrl) {
+        if (customBanner) {
+          customBanner.src = appState.heroBannerDataUrl;
+          customBanner.classList.remove('hidden');
+        }
+        if (defaultBanner) defaultBanner.classList.add('hidden');
+        if (guruPrevBanner) {
+          guruPrevBanner.src = appState.heroBannerDataUrl;
+          guruPrevBanner.classList.remove('hidden');
+        }
+        if (guruPrevBannerEmpty) guruPrevBannerEmpty.classList.add('hidden');
+      } else {
+        if (customBanner) customBanner.classList.add('hidden');
+        if (defaultBanner) defaultBanner.classList.remove('hidden');
+        if (guruPrevBanner) guruPrevBanner.classList.add('hidden');
+        if (guruPrevBannerEmpty) guruPrevBannerEmpty.classList.remove('hidden');
+      }
+
+      // Foto Profil Pengembang
+      const homeDev = document.getElementById('homeDevPhoto');
+      const homeDef = document.getElementById('homeDevDefaultAvatar');
+      const profDev = document.getElementById('profilePageDevPhoto');
+      const profDef = document.getElementById('profilePageDefaultAvatar');
+      const guruPrevDev = document.getElementById('guruPreviewDev');
+      const guruPrevDevEmpty = document.getElementById('guruPreviewDevEmpty');
+
+      if (appState.devPhotoDataUrl) {
+        [homeDev, profDev, guruPrevDev].forEach(el => {
+          if (el) { el.src = appState.devPhotoDataUrl; el.classList.remove('hidden'); }
+        });
+        [homeDef, profDef, guruPrevDevEmpty].forEach(el => {
+          if (el) el.classList.add('hidden');
+        });
+      } else {
+        [homeDev, profDev, guruPrevDev].forEach(el => {
+          if (el) el.classList.add('hidden');
+        });
+        [homeDef, profDef, guruPrevDevEmpty].forEach(el => {
+          if (el) el.classList.remove('hidden');
+        });
+      }
+    }
+
+    /*****************************************************************
+     * 4. TEMA PEMBELAJARAN (JAMA-JAMANG E'SSO-E'SSO)
+     *****************************************************************/
+    let temaActivityIdx = 0;
+
+    function renderTemaVocabGrid() {
+      const grid = document.getElementById('temaVocabGrid');
+      if (!grid) return;
+      const list = getTemaVocabulary();
+      grid.innerHTML = list.map((item, idx) => `
+        <div class="bg-white rounded-3xl p-4 shadow-md border-2 border-orange-200 hover:border-[#F57C00] flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="w-14 h-14 rounded-2xl bg-[#FFF3E0] border border-orange-200 flex items-center justify-center text-3xl overflow-hidden flex-shrink-0">
+              ${item.customImg ? `<img src="${item.customImg}" alt="${item.indo}" class="w-full h-full object-cover" />` : (item.icon || '📘')}
+            </div>
+            <span class="bg-orange-100 text-[#F57C00] text-xs font-extrabold px-2.5 py-1 rounded-full">#${idx + 1}</span>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-[#5D4037]/70">Bahasa Indonesia:</p>
+            <h3 class="text-lg font-extrabold text-[#5D4037]">${item.indo}</h3>
+          </div>
+          <div class="bg-[#FFF3E0] p-3 rounded-2xl border border-orange-200 space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-[#F57C00]">Bugis: ${item.bugis}</span>
+              <button onclick="speakBugis('${(item.bugis || '').replace(/'/g, "\\'")}')" class="btn-bounce bg-[#F57C00] text-white w-8 h-8 rounded-xl flex items-center justify-center text-sm shadow">🔊</button>
+            </div>
+            <p class="lontara-text text-2xl font-bold text-[#5D4037]">${item.lontara}</p>
+          </div>
+          <div class="flex gap-2 mt-auto">
+            <button onclick="openWritingWithText('${item.lontara}', '${(item.bugis || item.indo).replace(/'/g, "\\'")}')" class="btn-bounce flex-1 bg-amber-100 hover:bg-amber-200 text-[#5D4037] font-bold py-2 rounded-xl text-xs">
+              ✍️ Latihan Tulis
+            </button>
+            <button onclick="speakBugis('${(item.exBugis || item.bugis || '').replace(/'/g, "\\'")}')" class="btn-bounce flex-1 bg-orange-50 hover:bg-orange-100 text-[#F57C00] font-bold py-2 rounded-xl text-xs border border-orange-200">
+              💬 Contoh Kalimat
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderTemaActivity() {
+      const box = document.getElementById('temaActivityBox');
+      if (!box) return;
+      const list = getTemaVocabulary();
+      if (list.length === 0) return;
+      const target = list[temaActivityIdx % list.length];
+      const options = [target];
+      while (options.length < Math.min(4, list.length)) {
+        const rand = list[Math.floor(Math.random() * list.length)];
+        if (!options.find(o => o.indo === rand.indo)) options.push(rand);
+      }
+      options.sort(() => Math.random() - 0.5);
+
+      box.innerHTML = `
+        <div class="text-center space-y-2">
+          <p class="text-xs font-extrabold text-[#F57C00]">TEBAK KOSAKATA #${(temaActivityIdx % list.length) + 1}</p>
+          <p class="text-sm font-bold text-[#5D4037]">Apa arti dari Aksara Lontara dan kata Bahasa Bugis berikut?</p>
+          <div class="bg-white inline-block px-6 py-3 rounded-2xl border-2 border-[#FFB74D] shadow-xs">
+            <p class="lontara-text text-3xl sm:text-4xl font-bold text-[#F57C00]">${target.lontara}</p>
+            <p class="text-sm font-extrabold text-[#5D4037] mt-1">(${target.bugis})</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
+          ${options.map(opt => `
+            <button onclick="checkTemaActivityAnswer('${opt.indo.replace(/'/g, "\\'")}', '${target.indo.replace(/'/g, "\\'")}')"
+              class="btn-bounce bg-white hover:bg-orange-100 border-2 border-orange-300 text-[#5D4037] font-extrabold p-3 rounded-2xl text-xs sm:text-sm">
+              ${opt.icon || '📘'} ${opt.indo}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function checkTemaActivityAnswer(chosen, correct) {
+      if (chosen === correct) {
+        showToast('Hebat! Jawabanmu benar: ' + correct, '🎉');
+        speakBugis(correct);
+      } else {
+        showToast('Belum tepat, yuk coba lagi!', '💡');
+      }
+    }
+
+    function nextTemaActivity() {
+      temaActivityIdx++;
+      renderTemaActivity();
+    }
+
+    /*****************************************************************
+     * 5. CAPAIAN, TUJUAN, & INDIKATOR PEMBELAJARAN
+     *****************************************************************/
+    function renderIktpList() {
+      const container = document.getElementById('iktpListContainer');
+      const badge = document.getElementById('iktpCounterBadge');
+      if (!container) return;
+      const checkedCount = (appState.iktpChecked || []).filter(Boolean).length;
+      if (badge) badge.textContent = `Tercapai: ${checkedCount} / ${IKTP_ITEMS.length} Indikator`;
+
+      container.innerHTML = IKTP_ITEMS.map((text, idx) => {
+        const isDone = Boolean(appState.iktpChecked[idx]);
+        return `
+          <label class="flex items-center gap-3 p-3.5 rounded-2xl border-2 cursor-pointer transition ${isDone ? 'bg-emerald-50 border-emerald-300' : 'bg-[#FFF3E0]/50 border-orange-200 hover:border-[#F57C00]'}">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleIktp(${idx})" class="w-5 h-5 accent-emerald-600 cursor-pointer" />
+            <span class="text-xs sm:text-sm font-bold ${isDone ? 'text-emerald-900 line-through' : 'text-[#5D4037]'}">${idx + 1}. ${text}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleIktp(idx) {
+      appState.iktpChecked[idx] = !appState.iktpChecked[idx];
+      saveAppState();
+      renderIktpList();
+      updateHomeStudentBadge();
+    }
+
+    /*****************************************************************
+     * 6. MATERI PEMBELAJARAN (9 BAB)
+     *****************************************************************/
+    let currentMateriIdx = 0;
+    const MATERI_CHAPTERS = [
+      { title: '1. Bahasa Bugis', icon: '🌺', body: '<p class="text-sm sm:text-base leading-relaxed"><b>Bahasa Bugis</b> (<i>Basa Ugi</i>) adalah bahasa daerah masyarakat Bugis di Sulawesi Selatan yang kaya akan nilai kesopanan (<i>pangngadereng</i>) dan digunakan sehari-hari di rumah, sekolah, maupun lingkungan masyarakat.</p>' },
+      { title: '2. Aksara Lontara', icon: '📜', body: '<p class="text-sm sm:text-base leading-relaxed"><b>Aksara Lontara</b> adalah sistem tulisan tradisional masyarakat Bugis-Makassar. Dahulu ditulis pada daun lontar menggunakan lidi dan tinta alami. Bentuk hurufnya terinspirasi dari pola geometris <i>Sulapa Eppa</i> (empat penjuru alam).</p>' },
+      { title: '3. Fungsi & Kegunaan', icon: '🏛️', body: '<ul class="list-disc pl-5 space-y-1.5 text-sm sm:text-base"><li>Mencatat sejarah, sastra (<i>Sureq Galigo</i>), dan adat istiadat.</li><li>Sarana komunikasi dan pelestarian identitas budaya Sulawesi Selatan.</li><li>Media belajar literasi bahasa daerah bagi murid SD.</li></ul>' },
+      { title: '4. 23 Huruf Dasar', icon: '🔤', isBaseChars: true },
+      { title: "5. Tanda Vokal (Ana' Sure')", icon: '✨', isVowels: true },
+      { title: '6. Cara Membaca', icon: '👀', body: '<p class="text-sm sm:text-base leading-relaxed">Aksara Lontara dibaca dari <b>kiri ke kanan</b>. Setiap huruf dasar otomatis berbunyi <b>-a</b> jika tidak diberi tanda vokal. Perhatikan bahwa konsonan mati di akhir suku kata tradisional tidak dituliskan, sehingga perlu memahami konteks kata. Contoh: <span class="lontara-text text-xl font-bold text-[#F57C00]">ᨅᨒ</span> dapat dibaca <i>bala</i>, <i>balang</i>, atau <i>balaq</i>.</p>' },
+      { title: '7. Cara Menulis', icon: '✍️', body: '<p class="text-sm sm:text-base leading-relaxed">Mulailah menulis bentuk dasar huruf dengan rapi mengikuti sudut <i>Sulapa Eppa</i>, lalu tambahkan tanda vokal (<i>ana\' sure\'</i>) di posisi yang tepat (atas, bawah, kiri, atau kanan). Kamu dapat langsung berlatih di menu <b>Latihan Menulis</b>!</p>' },
+      { title: '8. Kosakata Harian', icon: '🌞', body: '<p class="text-sm sm:text-base leading-relaxed">Contoh kosakata harian: <b>Moto</b> (bangun tidur) <span class="lontara-text font-bold">ᨆᨚᨈᨚ</span>, <b>Manre</b> (makan) <span class="lontara-text font-bold">ᨆᨋᨙ</span>, <b>Magguru</b> (belajar) <span class="lontara-text font-bold">ᨆᨁᨘᨑᨘ</span>, dan <b>Lao ri sikolae</b> (pergi ke sekolah) <span class="lontara-text font-bold">ᨒᨕᨚ ᨑᨗ ᨔᨗᨀᨚᨒᨕᨙ</span>.</p>' },
+      { title: '9. Kalimat Sederhana', icon: '💬', body: '<div class="space-y-2 text-sm sm:text-base"><p><b>1.</b> <span class="lontara-text text-xl font-bold text-[#F57C00]">ᨆᨁᨘᨑᨘ ᨆᨅᨌ ᨒᨚᨈᨑ</span> — <i>Magguru mabbaca lontara</i> (Belajar membaca Lontara).</p><p><b>2.</b> <span class="lontara-text text-xl font-bold text-[#F57C00]">ᨆᨋᨙ ᨊᨋᨙ ᨔᨗᨅᨓ ᨅᨒᨙ</span> — <i>Manre nanre sibawa bale</i> (Makan nasi bersama ikan).</p></div>' }
+    ];
+
+    function renderMateriPage(idx = 0) {
+      currentMateriIdx = idx;
+      if (!appState.materiRead.includes(idx)) {
+        appState.materiRead.push(idx);
+        saveAppState();
+      }
+      const tabs = document.getElementById('materiTabs');
+      const box = document.getElementById('materiContentBox');
+      if (!tabs || !box) return;
+
+      tabs.innerHTML = MATERI_CHAPTERS.map((ch, i) => `
+        <button onclick="renderMateriPage(${i})" class="btn-bounce px-3 py-2 rounded-xl text-xs font-extrabold border-2 ${i === idx ? 'bg-[#F57C00] text-white border-[#F57C00]' : 'bg-white text-[#5D4037] border-orange-200 hover:border-[#FFB74D]'}">
+          ${ch.icon} ${ch.title}
+        </button>
+      `).join('');
+
+      const ch = MATERI_CHAPTERS[idx];
+      let contentHtml = `<h3 class="text-xl sm:text-2xl font-bold text-[#F57C00] mb-3">${ch.icon} ${ch.title}</h3>`;
+      if (ch.isBaseChars) {
+        contentHtml += `<div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2.5">` +
+          LONTARA_BASE_CHARS.map(c => `
+            <button onclick="speakBugis('${c.latin}')" class="btn-bounce bg-white p-2.5 rounded-2xl border-2 border-orange-200 hover:border-[#F57C00] text-center">
+              <div class="lontara-text text-3xl font-bold text-[#5D4037]">${c.char}</div>
+              <div class="text-xs font-extrabold text-[#F57C00]">${c.name}</div>
+            </button>
+          `).join('') + `</div>`;
+      } else if (ch.isVowels) {
+        contentHtml += `<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">` +
+          LONTARA_VOWELS.map(v => `
+            <div class="bg-white p-4 rounded-2xl border-2 border-orange-200 flex items-center gap-3">
+              <div class="lontara-text text-4xl font-bold text-[#F57C00] w-14 text-center">${v.sample}</div>
+              <div>
+                <p class="font-extrabold text-sm text-[#5D4037]">${v.name}</p>
+                <p class="text-xs text-[#5D4037]/80">${v.desc}</p>
+              </div>
+            </div>
+          `).join('') + `</div>`;
+      } else {
+        contentHtml += ch.body;
+      }
+      box.innerHTML = contentHtml;
+    }
+
+    /*****************************************************************
+     * 7. MESIN TRANSLITERASI LATIN <-> LONTARA
+     *****************************************************************/
+    function latinToLontaraEngine(rawText) {
+      const words = (rawText || '').trim().split(/\s+/).filter(Boolean);
+      const resultWords = [];
+      const notes = [];
+      const ambigList = [];
+
+      const consonantMap = {
+        'ngk': '\u1A03', 'ng': '\u1A02', 'mp': '\u1A07', 'nr': '\u1A0B',
+        'ny': '\u1A0E', 'nc': '\u1A0F',
+        'k': '\u1A00', 'g': '\u1A01', 'p': '\u1A04', 'b': '\u1A05',
+        'm': '\u1A06', 't': '\u1A08', 'd': '\u1A09', 'n': '\u1A0A',
+        'c': '\u1A0C', 'j': '\u1A0D', 'y': '\u1A10', 'r': '\u1A11',
+        'l': '\u1A12', 'w': '\u1A13', 's': '\u1A14', 'h': '\u1A16'
+      };
+      const vowelMarkMap = { 'a': '', 'i': '\u1A17', 'u': '\u1A18', 'e': '\u1A19', 'é': '\u1A19', 'o': '\u1A1A', 'ê': '\u1A1B' };
+
+      words.forEach(w => {
+        const clean = w.toLowerCase().replace(/[^a-zéê']/g, '');
+        if (!clean) return;
+        if (VERIFIED_WORD_MAP[clean]) {
+          const entry = VERIFIED_WORD_MAP[clean];
+          resultWords.push(entry.lontara);
+          notes.push(`• Kata <b>"${w}"</b> menggunakan pemetaan baku terverifikasi → <b>${entry.lontara}</b>. ${entry.note}`);
+          if (entry.ambiguous) {
+            ambigList.push(`<b>${entry.lontara}</b> dapat dibaca: ${(entry.alternatives || []).join(', ')}.`);
+          }
+          return;
+        }
+        // Konversi fonetik berbasis suku kata terbuka sederhana
+        let out = '';
+        let i = 0;
+        while (i < clean.length) {
+          let cons = '';
+          let len = 0;
+          for (const key of ['ngk', 'ng', 'mp', 'nr', 'ny', 'nc']) {
+            if (clean.startsWith(key, i)) { cons = consonantMap[key]; len = key.length; break; }
+          }
+          if (!cons && consonantMap[clean[i]]) { cons = consonantMap[clean[i]]; len = 1; }
+          if (cons) {
+            i += len;
+            const nextChar = clean[i];
+            if (vowelMarkMap[nextChar] !== undefined) {
+              out += cons + vowelMarkMap[nextChar];
+              i++;
+            } else {
+              // Konsonan akhir atau gugus konsonan tidak ditulis terpisah di Lontara tradisional
+            }
+          } else if (vowelMarkMap[clean[i]] !== undefined) {
+            out += '\u1A15' + vowelMarkMap[clean[i]];
+            i++;
+          } else {
+            i++;
+          }
+        }
+        resultWords.push(out || w);
+        notes.push(`• Kata <b>"${w}"</b> dipetakan secara fonetik → <b>${out || w}</b>.`);
+      });
+
+      return { lontara: resultWords.join(' '), notes, ambigList };
+    }
+
+    function setLatinSample(word) {
+      const inp = document.getElementById('latinInput');
+      if (inp) { inp.value = word; convertLatinToLontaraUI(); }
+    }
+
+    function convertLatinToLontaraUI() {
+      const inp = document.getElementById('latinInput');
+      const outEl = document.getElementById('lontaraOutputDisplay');
+      const subEl = document.getElementById('lontaraOutputSubtitle');
+      const expEl = document.getElementById('latinStepExplanation');
+      const ambBox = document.getElementById('latinAmbiguityBox');
+      const ambDet = document.getElementById('latinAmbiguityDetail');
+      if (!inp || !outEl) return;
+
+      const text = inp.value.trim();
+      if (!text) {
+        outEl.textContent = '';
+        if (subEl) subEl.textContent = 'Masukkan teks Latin terlebih dahulu.';
+        return;
+      }
+      const res = latinToLontaraEngine(text);
+      outEl.textContent = res.lontara;
+      if (subEl) subEl.textContent = `"${text}" → ${res.lontara}`;
+      if (expEl) expEl.innerHTML = res.notes.join('<br/>') + '<br/>• Catatan kaidah: Konsonan mati di akhir suku kata tidak dituliskan secara eksplisit dalam Aksara Lontara tradisional.';
+      if (ambBox && ambDet) {
+        if (res.ambigList.length > 0) {
+          ambBox.classList.remove('hidden');
+          ambDet.innerHTML = res.ambigList.join('<br/>');
+        } else {
+          ambBox.classList.add('hidden');
+        }
+      }
+    }
+
+    function speakCurrentLatin() {
+      const inp = document.getElementById('latinInput');
+      speakBugis(inp && inp.value.trim() ? inp.value.trim() : 'manre');
+    }
+
+    function clearLatinConverter() {
+      const inp = document.getElementById('latinInput');
+      const outEl = document.getElementById('lontaraOutputDisplay');
+      if (inp) inp.value = '';
+      if (outEl) outEl.textContent = '';
+      document.getElementById('latinAmbiguityBox')?.classList.add('hidden');
+    }
+
+    function copyLontaraResult() {
+      const text = document.getElementById('lontaraOutputDisplay')?.textContent || '';
+      if (!text) return;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Aksara Lontara berhasil disalin!', '📋');
+    }
+
+    // Virtual Keyboard Lontara -> Latin
+    function renderVirtualKeyboards() {
+      const vBox = document.getElementById('virtualVowelKeys');
+      const bBox = document.getElementById('virtualBaseKeys');
+      if (vBox) {
+        vBox.innerHTML = LONTARA_VOWELS.filter(v => v.mark).map(v => `
+          <button onclick="appendLontaraChar('${v.mark}')" class="btn-bounce bg-amber-100 hover:bg-amber-200 border border-amber-300 rounded-xl p-2 text-center">
+            <span class="lontara-text text-xl font-bold text-[#F57C00]">${v.sample}</span>
+            <p class="text-[10px] font-extrabold text-[#5D4037]">${v.name}</p>
+          </button>
+        `).join('');
+      }
+      if (bBox) {
+        bBox.innerHTML = LONTARA_BASE_CHARS.map(c => `
+          <button onclick="appendLontaraChar('${c.char}')" class="btn-bounce bg-[#FFF3E0] hover:bg-orange-200 border border-orange-300 rounded-xl p-1.5 text-center">
+            <div class="lontara-text text-2xl font-bold text-[#5D4037]">${c.char}</div>
+            <div class="text-[10px] font-extrabold text-[#F57C00]">${c.name}</div>
+          </button>
+        `).join('');
+      }
+    }
+
+    function appendLontaraChar(ch) {
+      const inp = document.getElementById('lontaraVirtualInput');
+      if (inp) { inp.value += ch; convertLontaraToLatinUI(); }
+    }
+    function backspaceLontaraChar() {
+      const inp = document.getElementById('lontaraVirtualInput');
+      if (inp && inp.value.length > 0) { inp.value = inp.value.slice(0, -1); convertLontaraToLatinUI(); }
+    }
+    function clearLontaraVirtual() {
+      const inp = document.getElementById('lontaraVirtualInput');
+      if (inp) inp.value = '';
+      const res = document.getElementById('latinFromLontaraResult');
+      if (res) res.textContent = '(Belum ada input)';
+      document.getElementById('lontaraAmbiguityBox')?.classList.add('hidden');
+    }
+    function setLontaraSample(txt) {
+      const inp = document.getElementById('lontaraVirtualInput');
+      if (inp) { inp.value = txt; convertLontaraToLatinUI(); }
+    }
+    function convertLontaraToLatinUI() {
+      const inp = document.getElementById('lontaraVirtualInput');
+      const resEl = document.getElementById('latinFromLontaraResult');
+      const ambBox = document.getElementById('lontaraAmbiguityBox');
+      const ambAlt = document.getElementById('lontaraAmbiguityAlternatives');
+      if (!inp || !resEl) return;
+      const val = inp.value.trim();
+      if (!val) { resEl.textContent = '(Belum ada input)'; return; }
+
+      const charToLat = {};
+      LONTARA_BASE_CHARS.forEach(c => { charToLat[c.char] = c.latin.slice(0, -1); });
+      const markToV = { '\u1A17': 'i', '\u1A18': 'u', '\u1A19': 'e', '\u1A1A': 'o', '\u1A1B': 'ê' };
+
+      const words = val.split(/\s+/);
+      const outWords = [];
+      const foundAlts = [];
+
+      words.forEach(w => {
+        // Cek ambiguitas di VERIFIED_WORD_MAP
+        const matchedEntry = Object.entries(VERIFIED_WORD_MAP).find(([k, v]) => v.lontara === w);
+        if (matchedEntry) {
+          outWords.push(matchedEntry[0]);
+          if (matchedEntry[1].ambiguous) {
+            foundAlts.push(`<b>${w}</b> → Alternatif: ${(matchedEntry[1].alternatives || []).join(' / ')}`);
+          }
+          return;
+        }
+        let s = '';
+        for (let i = 0; i < w.length; i++) {
+          const ch = w[i];
+          if (ch === '\u1A15') {
+            const nxt = w[i + 1];
+            if (markToV[nxt]) { s += markToV[nxt]; i++; } else { s += 'a'; }
+          } else if (charToLat[ch] !== undefined) {
+            const nxt = w[i + 1];
+            if (markToV[nxt]) { s += charToLat[ch] + markToV[nxt]; i++; } else { s += charToLat[ch] + 'a'; }
+          } else {
+            s += ch;
+          }
+        }
+        outWords.push(s);
+      });
+
+      resEl.textContent = outWords.join(' ');
+      if (ambBox && ambAlt) {
+        if (foundAlts.length > 0) {
+          ambBox.classList.remove('hidden');
+          ambAlt.innerHTML = foundAlts.join('<br/>');
+        } else {
+          ambBox.classList.add('hidden');
+        }
+      }
+    }
+    function speakLatinFromLontara() {
+      const txt = document.getElementById('latinFromLontaraResult')?.textContent || '';
+      if (txt && txt !== '(Belum ada input)') speakBugis(txt);
+    }
+
+    /*****************************************************************
+     * 8. KAMUS BAHASA BUGIS
+     *****************************************************************/
+    function filterKamus() {
+      const q = (document.getElementById('kamusSearchInput')?.value || '').toLowerCase().trim();
+      const cat = document.getElementById('kamusCategoryFilter')?.value || 'ALL';
+      const grid = document.getElementById('kamusGrid');
+      const countEl = document.getElementById('kamusTotalCount');
+      if (!grid) return;
+
+      const all = getMasterVocabulary();
+      const filtered = all.filter(item => {
+        const matchCat = cat === 'ALL' || item.category === cat;
+        const matchQ = !q ||
+          (item.indo || '').toLowerCase().includes(q) ||
+          (item.bugis || '').toLowerCase().includes(q) ||
+          (item.lontara || '').includes(q);
+        return matchCat && matchQ;
+      });
+      if (countEl) countEl.textContent = filtered.length;
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-[#FFF3E0]/50 rounded-3xl p-4 border-2 border-orange-200 hover:border-[#F57C00] space-y-2.5 flex flex-col">
+          <div class="flex items-start justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+              <div class="w-12 h-12 rounded-2xl bg-white border border-orange-200 flex items-center justify-center text-2xl overflow-hidden flex-shrink-0">
+                ${item.customImg ? `<img src="${item.customImg}" alt="${item.indo}" class="w-full h-full object-cover" />` : (item.icon || '📘')}
+              </div>
+              <div>
+                <h3 class="font-extrabold text-base text-[#5D4037]">${item.indo}</h3>
+                <span class="text-[10px] font-bold bg-white px-2 py-0.5 rounded-full text-[#F57C00] border border-orange-200">${item.category}</span>
+              </div>
+            </div>
+            <button onclick="speakBugis('${(item.bugis || '').replace(/'/g, "\\'")}')" class="btn-bounce bg-[#F57C00] text-white w-9 h-9 rounded-xl flex items-center justify-center shadow flex-shrink-0">🔊</button>
+          </div>
+          <div class="bg-white rounded-2xl p-3 border border-orange-200">
+            <p class="text-xs font-bold text-[#F57C00]">Bahasa Bugis: <span class="text-[#5D4037]">${item.bugis}</span></p>
+            <p class="lontara-text text-2xl font-bold text-[#5D4037]">${item.lontara}</p>
+          </div>
+          ${item.meaning ? `<p class="text-xs text-[#5D4037]/85"><b>Arti:</b> ${item.meaning}</p>` : ''}
+          ${item.exBugis ? `<p class="text-xs text-[#5D4037]/80 bg-white/70 p-2 rounded-xl border border-orange-100"><b>Contoh:</b> <i>${item.exBugis}</i> (${item.exIndo || ''})</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    /*****************************************************************
+     * 9. LATIHAN MENULIS LONTARA (CANVAS INTERAKTIF)
+     *****************************************************************/
+    let writingCanvas = null;
+    let writingCtx = null;
+    let isDrawing = false;
+    let currentPenColor = '#5D4037';
+    let currentPenSize = 10;
+    let canvasStrokes = [];
+    let currentStroke = [];
+    let currentGuideChar = 'ᨀ';
+    let currentGuideLabel = 'Ka';
+
+    function populateWritingSelect() {
+      const sel = document.getElementById('writingGuideSelect');
+      if (!sel) return;
+      let html = `<optgroup label="23 Huruf Dasar Aksara Lontara">`;
+      LONTARA_BASE_CHARS.forEach(c => {
+        html += `<option value="${c.char}|${c.name}">${c.char} — ${c.name}</option>`;
+      });
+      html += `</optgroup><optgroup label="Kosakata Tema Harian">`;
+      getTemaVocabulary().slice(0, 12).forEach(v => {
+        html += `<option value="${v.lontara}|${v.bugis}">${v.lontara} — ${v.bugis} (${v.indo})</option>`;
+      });
+      html += `</optgroup>`;
+      sel.innerHTML = html;
+    }
+
+    function openWritingWithText(lontara, label) {
+      currentGuideChar = lontara;
+      currentGuideLabel = label;
+      navigateTo('menulis');
+      const lbl = document.getElementById('writingTargetLabel');
+      if (lbl) lbl.textContent = `${lontara} (${label})`;
+      setTimeout(() => { clearWritingCanvas(); }, 120);
+    }
+
+    function initWritingCanvas() {
+      writingCanvas = document.getElementById('lontaraCanvas');
+      if (!writingCanvas) return;
+      writingCtx = writingCanvas.getContext('2d');
+
+      const getPos = (e) => {
+        const rect = writingCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return { x: clientX - rect.left, y: clientY - rect.top };
+      };
+
+      const startDraw = (e) => {
+        e.preventDefault();
+        isDrawing = true;
+        currentStroke = [getPos(e)];
+      };
+      const moveDraw = (e) => {
+        if (!isDrawing) return;
+        e.preventDefault();
+        currentStroke.push(getPos(e));
+        drawWritingCanvas();
+      };
+      const endDraw = () => {
+        if (!isDrawing) return;
+        isDrawing = false;
+        if (currentStroke.length > 0) {
+          canvasStrokes.push({ color: currentPenColor, size: currentPenSize, points: currentStroke });
+          currentStroke = [];
+        }
+      };
+
+      writingCanvas.addEventListener('mousedown', startDraw);
+      writingCanvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      writingCanvas.addEventListener('touchstart', startDraw, { passive: false });
+      writingCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+      writingCanvas.addEventListener('touchend', endDraw);
+      window.addEventListener('resize', () => { if (currentPage === 'menulis') resizeWritingCanvas(); });
+      window.addEventListener('orientationchange', () => {
+        if (currentPage === 'menulis') setTimeout(resizeWritingCanvas, 150);
+      });
+    }
+
+    let pendingVocabCustomImg = '';
+
+    function renderGuruMiniKeyboard() {
+      const vBox = document.getElementById('guruMiniVowelKeys');
+      const bBox = document.getElementById('guruMiniBaseKeys');
+      if (vBox) {
+        vBox.innerHTML = LONTARA_VOWELS.filter(v => v.mark).map(v => `
+          <button type="button" onclick="appendEditorLontara('${v.mark}')" class="btn-bounce bg-amber-100 border border-amber-300 px-2.5 py-1 rounded-lg text-xs font-bold">
+            <span class="lontara-text text-base text-[#F57C00]">${v.sample}</span> ${v.vowel}
+          </button>
+        `).join('');
+      }
+      if (bBox) {
+        bBox.innerHTML = LONTARA_BASE_CHARS.map(c => `
+          <button type="button" onclick="appendEditorLontara('${c.char}')" class="btn-bounce bg-white border border-orange-200 p-1 rounded-lg text-center">
+            <div class="lontara-text text-lg font-bold">${c.char}</div>
+            <div class="text-[9px] font-bold text-[#F57C00]">${c.name}</div>
+          </button>
+        `).join('');
+      }
+    }
+    function appendEditorLontara(ch) { const el = document.getElementById('formVocabLontara'); if (el) el.value += ch; }
+    function backspaceEditorLontara() { const el = document.getElementById('formVocabLontara'); if (el) el.value = el.value.slice(0, -1); }
+    function clearEditorLontara() { const el = document.getElementById('formVocabLontara'); if (el) el.value = ''; }
+    function autoFillLontaraInEditor() {
+      const b = document.getElementById('formVocabBugis')?.value.trim();
+      if (!b) return;
+      document.getElementById('formVocabLontara').value = latinToLontaraEngine(b).lontara;
+    }
+    function handleVocabImageUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingVocabCustomImg = reader.result;
+        const prev = document.getElementById('formVocabImgPreview');
+        if (prev) { prev.src = pendingVocabCustomImg; prev.classList.remove('hidden'); }
+        document.getElementById('clearVocabImgBtn')?.classList.remove('hidden');
+      };
+      reader.readAsDataURL(file);
+    }
+    function clearVocabEditorImage() {
+      pendingVocabCustomImg = '';
+      document.getElementById('formVocabImgPreview')?.classList.add('hidden');
+      document.getElementById('clearVocabImgBtn')?.classList.add('hidden');
+    }
+    function resetVocabEditorForm() {
+      document.getElementById('editVocabId').value = '';
+      document.getElementById('formVocabIndo').value = '';
+      document.getElementById('formVocabBugis').value = '';
+      document.getElementById('formVocabLontara').value = '';
+      document.getElementById('formVocabMeaning').value = '';
+      document.getElementById('formVocabIcon').value = '📘';
+      document.getElementById('formVocabExBugis').value = '';
+      document.getElementById('formVocabExLontara').value = '';
+      document.getElementById('formVocabExIndo').value = '';
+      document.getElementById('formVocabIsTema').checked = false;
+      clearVocabEditorImage();
+      document.getElementById('vocabFormModeBadge').textContent = 'MODE TAMBAH KOSAKATA BARU';
+      document.getElementById('vocabFormTitle').textContent = 'Tambah Kosakata & Aksara Lontara';
+      document.getElementById('saveVocabBtnLabel').textContent = 'Simpan Kosakata ke Aplikasi';
+      document.getElementById('cancelEditVocabBtn').classList.add('hidden');
+    }
+    function saveVocabEntryFromGuru() {
+      const id = document.getElementById('editVocabId').value;
+      const indo = document.getElementById('formVocabIndo').value.trim();
+      const bugis = document.getElementById('formVocabBugis').value.trim();
+      const lontara = document.getElementById('formVocabLontara').value.trim();
+      if (!indo || !bugis || !lontara) {
+        showToast('Mohon lengkapi kata Indonesia, Bugis, dan Aksara Lontara.', '⚠️');
+        return;
+      }
+      const entry = {
+        id: id || ('v_' + Date.now()),
+        indo, bugis, lontara,
+        category: document.getElementById('formVocabCategory').value,
+        meaning: document.getElementById('formVocabMeaning').value.trim(),
+        icon: document.getElementById('formVocabIcon').value.trim() || '📘',
+        customImg: pendingVocabCustomImg || '',
+        exBugis: document.getElementById('formVocabExBugis').value.trim(),
+        exLontara: document.getElementById('formVocabExLontara').value.trim(),
+        exIndo: document.getElementById('formVocabExIndo').value.trim(),
+        isTema: document.getElementById('formVocabIsTema').checked
+      };
+      const all = getMasterVocabulary();
+      if (id) {
+        const idx = all.findIndex(x => x.id === id);
+        if (idx !== -1) {
+          if (!pendingVocabCustomImg && all[idx].customImg) entry.customImg = all[idx].customImg;
+          all[idx] = entry;
+        }
+      } else {
+        all.unshift(entry);
+      }
+      saveAppState();
+      syncAllVocabularyViews();
+      resetVocabEditorForm();
+      showToast(id ? 'Kosakata berhasil diperbarui!' : 'Kosakata baru berhasil ditambahkan!', '✅');
+    }
+    function editVocabById(id) {
+      const item = getMasterVocabulary().find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('editVocabId').value = item.id;
+      document.getElementById('formVocabIndo').value = item.indo || '';
+      document.getElementById('formVocabBugis').value = item.bugis || '';
+      document.getElementById('formVocabLontara').value = item.lontara || '';
+      document.getElementById('formVocabCategory').value = item.category || 'Aktivitas sehari-hari';
+      document.getElementById('formVocabMeaning').value = item.meaning || '';
+      document.getElementById('formVocabIcon').value = item.icon || '📘';
+      document.getElementById('formVocabExBugis').value = item.exBugis || '';
+      document.getElementById('formVocabExLontara').value = item.exLontara || '';
+      document.getElementById('formVocabExIndo').value = item.exIndo || '';
+      document.getElementById('formVocabIsTema').checked = Boolean(item.isTema);
+      pendingVocabCustomImg = item.customImg || '';
+      if (pendingVocabCustomImg) {
+        const prev = document.getElementById('formVocabImgPreview');
+        if (prev) { prev.src = pendingVocabCustomImg; prev.classList.remove('hidden'); }
+        document.getElementById('clearVocabImgBtn')?.classList.remove('hidden');
+      } else {
+        clearVocabEditorImage();
+      }
+      document.getElementById('vocabFormModeBadge').textContent = 'MODE EDIT KOSAKATA';
+      document.getElementById('vocabFormTitle').textContent = `Edit Kata: ${item.indo}`;
+      document.getElementById('saveVocabBtnLabel').textContent = 'Simpan Perubahan';
+      document.getElementById('cancelEditVocabBtn').classList.remove('hidden');
+      document.getElementById('vocabEditorCard')?.scrollIntoView({ behavior: 'smooth' });
+    }
+    function deleteVocabById(id) {
+      appState.masterVocabulary = getMasterVocabulary().filter(x => x.id !== id);
+      saveAppState();
+      syncAllVocabularyViews();
+      showToast('Kosakata dihapus.', '🗑️');
+    }
+    function resetAllVocabToDefault() {
+      appState.masterVocabulary = buildDefaultMasterVocabulary();
+      saveAppState();
+      syncAllVocabularyViews();
+      showToast('Seluruh kosakata dikembalikan ke data bawaan.', '🔄');
+    }
+    function renderGuruVocabTable() {
+      const box = document.getElementById('guruVocabListContainer');
+      const total = document.getElementById('guruVocabTotalCount');
+      if (!box) return;
+      const q = (document.getElementById('guruVocabSearch')?.value || '').toLowerCase().trim();
+      const cat = document.getElementById('guruVocabFilterCat')?.value || 'ALL';
+      const filtered = getMasterVocabulary().filter(it => {
+        const matchCat = cat === 'ALL' || (cat === 'TEMA_ONLY' ? it.isTema : it.category === cat);
+        const matchQ = !q || (it.indo || '').toLowerCase().includes(q) || (it.bugis || '').toLowerCase().includes(q) || (it.lontara || '').includes(q);
+        return matchCat && matchQ;
+      });
+      if (total) total.textContent = filtered.length;
+      box.innerHTML = filtered.map(it => `
+        <div class="bg-white p-3.5 rounded-2xl border border-stone-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="text-2xl">${it.icon || '📘'}</span>
+            <div class="min-w-0">
+              <p class="font-extrabold text-sm text-[#5D4037] truncate">${it.indo} • <span class="text-[#F57C00]">${it.bugis}</span> ${it.isTema ? '<span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full">Tema</span>' : ''}</p>
+              <p class="lontara-text text-xl font-bold text-[#5D4037]">${it.lontara}</p>
+            </div>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="editVocabById('${it.id}')" class="btn-bounce bg-amber-100 hover:bg-amber-200 text-[#5D4037] font-bold px-3 py-1.5 rounded-xl text-xs">✏️ Edit</button>
+            <button onclick="deleteVocabById('${it.id}')" class="btn-bounce bg-red-100 hover:bg-red-200 text-red-700 font-bold px-3 py-1.5 rounded-xl text-xs">🗑️ Hapus</button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function syncAllVocabularyViews() {
+      renderTemaVocabGrid();
+      filterKamus();
+      renderGuruVocabTable();
+      populateWritingSelect();
+    }
+
+    function handleBannerUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        appState.heroBannerDataUrl = reader.result;
+        saveAppState();
+        applySavedImagesToUI();
+        showToast('Foto banner utama berhasil diperbarui!', '🖼️');
+      };
+      reader.readAsDataURL(file);
+    }
+    function resetBannerPhoto() {
+      appState.heroBannerDataUrl = '';
+      saveAppState();
+      applySavedImagesToUI();
+      showToast('Banner dikembalikan ke default.', '🔄');
+    }
+    function handleDevPhotoUpload(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        appState.devPhotoDataUrl = reader.result;
+        saveAppState();
+        applySavedImagesToUI();
+        showToast('Foto profil pengembang berhasil diperbarui!', '👨‍🏫');
+      };
+      reader.readAsDataURL(file);
+    }
+    function resetDevPhoto() {
+      appState.devPhotoDataUrl = '';
+      saveAppState();
+      applySavedImagesToUI();
+      showToast('Foto pengembang dikembalikan ke default.', '🔄');
+    }
+    function updateGuruStudentSummary() {
+      const el = document.getElementById('guruStudentSummary');
+      if (!el) return;
+      el.innerHTML = `
+        <p><b>Nama Murid:</b> ${appState.studentName} (${appState.studentClass})</p>
+        <p><b>Latihan Menulis Selesai:</b> ${appState.writingCompleted || 0}</p>
+        <p><b>Skor Kuis Tertinggi:</b> ${appState.quizBestScore || 0}</p>
+        <p><b>Permainan Diselesaikan:</b> ${appState.gamesCompleted || 0}</p>
+      `;
+    }
+    function resetStudentProgressData() {
+      appState.writingCompleted = 0;
+      appState.quizBestScore = 0;
+      appState.gamesCompleted = 0;
+      appState.materiRead = [0];
+      appState.iktpChecked = [false, false, false, false, false, false, false];
+      saveAppState();
+      updateGuruStudentSummary();
+      renderProgressPage();
+      showToast('Data progres murid berhasil direset.', '🔄');
+    }
+
+    /*****************************************************************
+     * 10. FUNGSI KANVAS MENULIS, PERMAINAN, KUIS, PROGRES & MODE GURU
+     *****************************************************************/
+    function resizeWritingCanvas() {
+      if (!writingCanvas) return;
+      const rect = writingCanvas.parentElement?.getBoundingClientRect();
+      if (!rect) return;
+      writingCanvas.width = Math.max(300, Math.floor(rect.width));
+      writingCanvas.height = Math.max(220, Math.floor(rect.height));
+      drawWritingCanvas();
+    }
+
+    function drawWritingCanvas() {
+      if (!writingCtx || !writingCanvas) return;
+      const w = writingCanvas.width;
+      const h = writingCanvas.height;
+      writingCtx.clearRect(0, 0, w, h);
+
+      // Garis bantu menulis
+      writingCtx.save();
+      writingCtx.strokeStyle = '#FFE0B2';
+      writingCtx.lineWidth = 2;
+      writingCtx.setLineDash([8, 8]);
+      writingCtx.beginPath();
+      writingCtx.moveTo(0, h / 2);
+      writingCtx.lineTo(w, h / 2);
+      writingCtx.stroke();
+      writingCtx.restore();
+
+      // Teks panduan Aksara Lontara transparan
+      writingCtx.save();
+      writingCtx.fillStyle = 'rgba(245, 124, 0, 0.22)';
+      const fontSize = Math.min(Math.floor(h * 0.55), currentGuideChar.length > 4 ? 72 : 130);
+      writingCtx.font = `bold ${fontSize}px "Noto Sans Buginese", sans-serif`;
+      writingCtx.textAlign = 'center';
+      writingCtx.textBaseline = 'middle';
+      writingCtx.fillText(currentGuideChar || 'ᨀ', w / 2, h / 2);
+      writingCtx.restore();
+
+      // Goresan yang sudah selesai
+      const renderStroke = (stroke) => {
+        if (!stroke || !stroke.points || stroke.points.length === 0) return;
+        writingCtx.save();
+        writingCtx.strokeStyle = stroke.color;
+        writingCtx.lineWidth = stroke.size;
+        writingCtx.lineCap = 'round';
+        writingCtx.lineJoin = 'round';
+        writingCtx.beginPath();
+        writingCtx.moveTo(stroke.points[0].x, stroke.points[0].y);
+        for (let i = 1; i < stroke.points.length; i++) {
+          writingCtx.lineTo(stroke.points[i].x, stroke.points[i].y);
+        }
+        writingCtx.stroke();
+        writingCtx.restore();
+      };
+      canvasStrokes.forEach(renderStroke);
+      if (currentStroke.length > 0) {
+        renderStroke({ color: currentPenColor, size: currentPenSize, points: currentStroke });
+      }
+    }
+
+    function changeWritingGuide() {
+      const sel = document.getElementById('writingGuideSelect');
+      if (!sel || !sel.value) return;
+      const [ch, lbl] = sel.value.split('|');
+      currentGuideChar = ch || 'ᨀ';
+      currentGuideLabel = lbl || 'Ka';
+      const targetLbl = document.getElementById('writingTargetLabel');
+      if (targetLbl) targetLbl.textContent = `${currentGuideChar} (${currentGuideLabel})`;
+      canvasStrokes = [];
+      currentStroke = [];
+      drawWritingCanvas();
+    }
+
+    function setPenColor(color, btn) {
+      currentPenColor = color;
+      document.querySelectorAll('.pen-color-btn').forEach(b => b.classList.remove('ring-4', 'ring-orange-300'));
+      if (btn) btn.classList.add('ring-4', 'ring-orange-300');
+    }
+
+    function setPenSize(val) {
+      currentPenSize = parseInt(val, 10) || 10;
+      const lbl = document.getElementById('penSizeLabel');
+      if (lbl) lbl.textContent = `${currentPenSize}px`;
+    }
+
+    function undoCanvasStroke() {
+      canvasStrokes.pop();
+      drawWritingCanvas();
+    }
+
+    function clearWritingCanvas() {
+      canvasStrokes = [];
+      currentStroke = [];
+      drawWritingCanvas();
+    }
+
+    function speakWritingTarget() {
+      speakBugis(currentGuideLabel || 'ka');
+    }
+
+    function finishWritingExercise() {
+      appState.writingCompleted = (appState.writingCompleted || 0) + 1;
+      saveAppState();
+      const wBadge = document.getElementById('writingCountBadge');
+      if (wBadge) wBadge.textContent = appState.writingCompleted;
+      showToast('Bagus sekali! Latihan menulis selesai (+1 Bintang ⭐)', '🎉');
+      renderProgressPage();
+    }
+
+    // Permainan Mencocokkan 3 Unsur
+    let gameState = {
+      activeItems: [],
+      selected: { indo: null, bugis: null, lontara: null },
+      matchedIds: [],
+      score: 0,
+      timerId: null,
+      timeLeft: 60
+    };
+
+    function startNewMatchingGame() {
+      clearInterval(gameState.timerId);
+      const pool = [...getMasterVocabulary()].sort(() => Math.random() - 0.5).slice(0, 4);
+      gameState.activeItems = pool;
+      gameState.selected = { indo: null, bugis: null, lontara: null };
+      gameState.matchedIds = [];
+      gameState.score = 0;
+      gameState.timeLeft = 60;
+
+      const scoreEl = document.getElementById('gameScoreDisplay');
+      const matchedEl = document.getElementById('gameMatchedCount');
+      if (scoreEl) scoreEl.textContent = '0';
+      if (matchedEl) matchedEl.textContent = `Terpasang: 0 / ${pool.length}`;
+      updateGameSelectionLabels();
+
+      const useTimer = document.getElementById('gameTimerToggle')?.checked;
+      const timerBox = document.getElementById('gameTimerDisplay');
+      const timeEl = document.getElementById('gameTimeLeft');
+      if (useTimer && timerBox && timeEl) {
+        timerBox.classList.remove('hidden');
+        timeEl.textContent = '60';
+        gameState.timerId = setInterval(() => {
+          gameState.timeLeft--;
+          timeEl.textContent = String(gameState.timeLeft);
+          if (gameState.timeLeft <= 0) {
+            clearInterval(gameState.timerId);
+            showToast('Waktu habis! Yuk coba permainan baru.', '⏱️');
+          }
+        }, 1000);
+      } else if (timerBox) {
+        timerBox.classList.add('hidden');
+      }
+
+      renderGameColumns();
+    }
+
+    function updateGameSelectionLabels() {
+      const sIndo = document.getElementById('selColIndo');
+      const sBugis = document.getElementById('selColBugis');
+      const sLon = document.getElementById('selColLontara');
+      if (sIndo) sIndo.textContent = `1. Indonesia: ${gameState.selected.indo ? gameState.selected.indo.indo : '-'}`;
+      if (sBugis) sBugis.textContent = `2. Bugis: ${gameState.selected.bugis ? gameState.selected.bugis.bugis : '-'}`;
+      if (sLon) sLon.textContent = `3. Lontara: ${gameState.selected.lontara ? gameState.selected.lontara.lontara : '-'}`;
+    }
+
+    function renderGameColumns() {
+      const cIndo = document.getElementById('gameColIndo');
+      const cBugis = document.getElementById('gameColBugis');
+      const cLon = document.getElementById('gameColLontara');
+      if (!cIndo || !cBugis || !cLon) return;
+
+      const makeCol = (items, colKey, displayFn, extraClass = '') =>
+        [...items].sort(() => Math.random() - 0.5).map(item => {
+          const isMatched = gameState.matchedIds.includes(item.id);
+          const isSelected = gameState.selected[colKey]?.id === item.id;
+          return `
+            <button ${isMatched ? 'disabled' : ''} onclick="selectGameCard('${colKey}', '${item.id}')"
+              class="btn-bounce w-full p-3 rounded-2xl border-2 text-center font-bold transition ${
+                isMatched ? 'bg-emerald-100 border-emerald-400 text-emerald-800 opacity-70 cursor-default'
+                : isSelected ? 'bg-[#F57C00] text-white border-[#5D4037] shadow'
+                : 'bg-white border-orange-200 text-[#5D4037] hover:border-[#F57C00]'
+              } ${extraClass}">
+              ${displayFn(item)}
+            </button>
+          `;
+        }).join('');
+
+      cIndo.innerHTML = makeCol(gameState.activeItems, 'indo', i => `${i.icon || '📘'} ${i.indo}`, 'text-sm');
+      cBugis.innerHTML = makeCol(gameState.activeItems, 'bugis', i => i.bugis, 'text-sm');
+      cLon.innerHTML = makeCol(gameState.activeItems, 'lontara', i => i.lontara, 'lontara-text text-2xl');
+    }
+
+    function selectGameCard(colKey, itemId) {
+      const item = gameState.activeItems.find(x => x.id === itemId);
+      if (!item || gameState.matchedIds.includes(itemId)) return;
+      gameState.selected[colKey] = item;
+      updateGameSelectionLabels();
+
+      const { indo, bugis, lontara } = gameState.selected;
+      if (indo && bugis && lontara) {
+        if (indo.id === bugis.id && bugis.id === lontara.id) {
+          gameState.matchedIds.push(indo.id);
+          gameState.score += 25;
+          showToast(`Cocok! ${indo.indo} = ${bugis.bugis} = ${lontara.lontara}`, '🎉');
+          speakBugis(bugis.bugis);
+        } else {
+          showToast('Belum cocok, perhatikan ketiga kolomnya ya!', '💡');
+        }
+        gameState.selected = { indo: null, bugis: null, lontara: null };
+        updateGameSelectionLabels();
+
+        const scoreEl = document.getElementById('gameScoreDisplay');
+        const matchedEl = document.getElementById('gameMatchedCount');
+        if (scoreEl) scoreEl.textContent = String(gameState.score);
+        if (matchedEl) matchedEl.textContent = `Terpasang: ${gameState.matchedIds.length} / ${gameState.activeItems.length}`;
+
+        if (gameState.matchedIds.length === gameState.activeItems.length) {
+          clearInterval(gameState.timerId);
+          appState.gamesCompleted = (appState.gamesCompleted || 0) + 1;
+          saveAppState();
+          showToast('Hebat! Semua kartu berhasil dicocokkan!', '🏆');
+        }
+      }
+      renderGameColumns();
+    }
+
+    // Kuis Interaktif
+    let quizState = { questions: [], index: 0, score: 0 };
+
+    function startNewQuiz() {
+      const vocab = [...getMasterVocabulary()].sort(() => Math.random() - 0.5);
+      const count = Math.min(10, vocab.length);
+      quizState.questions = vocab.slice(0, count).map((item, idx) => {
+        const distractors = vocab.filter(v => v.id !== item.id).sort(() => Math.random() - 0.5).slice(0, 3);
+        const options = [item, ...distractors].sort(() => Math.random() - 0.5);
+        const mode = idx % 2 === 0 ? 'lontaraToIndo' : 'indoToBugis';
+        return { target: item, options, mode };
+      });
+      quizState.index = 0;
+      quizState.score = 0;
+      document.getElementById('quizMainArea')?.classList.remove('hidden');
+      document.getElementById('quizResultSummary')?.classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const area = document.getElementById('quizMainArea');
+      const prog = document.getElementById('quizProgressBadge');
+      const scoreEl = document.getElementById('quizScoreBadge');
+      if (!area) return;
+
+      if (quizState.index >= quizState.questions.length) {
+        area.classList.add('hidden');
+        const resBox = document.getElementById('quizResultSummary');
+        const finalText = document.getElementById('quizFinalText');
+        const finalMsg = document.getElementById('quizFinalMessage');
+        if (resBox) resBox.classList.remove('hidden');
+        if (finalText) finalText.textContent = `Skor Akhir Kamu: ${quizState.score} / 100`;
+        if (finalMsg) finalMsg.textContent = quizState.score >= 80 ? 'Luar biasa! Pemahaman Bahasa Bugis & Aksara Lontara kamu sangat baik!' : 'Bagus! Terus berlatih agar nilaimu semakin tinggi!';
+        if (quizState.score > (appState.quizBestScore || 0)) {
+          appState.quizBestScore = quizState.score;
+          saveAppState();
+        }
+        return;
+      }
+
+      const q = quizState.questions[quizState.index];
+      if (prog) prog.textContent = `Soal ${quizState.index + 1} / ${quizState.questions.length}`;
+      if (scoreEl) scoreEl.textContent = `Skor: ${quizState.score}`;
+
+      const promptHtml = q.mode === 'lontaraToIndo'
+        ? `<p class="text-sm font-bold text-[#5D4037]">Apa arti Bahasa Indonesia dari Aksara Lontara berikut?</p>
+           <div class="lontara-text text-4xl sm:text-5xl font-bold text-[#F57C00] py-2">${q.target.lontara}</div>`
+        : `<p class="text-sm font-bold text-[#5D4037]">Apa padanan Bahasa Bugis dari kata <b>"${q.target.indo}"</b>?</p>
+           <div class="text-4xl py-1">${q.target.icon || '📘'}</div>`;
+
+      area.innerHTML = `
+        <div class="bg-[#FFF3E0] p-6 rounded-3xl border-2 border-[#FFB74D] text-center space-y-2">
+          ${promptHtml}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          ${q.options.map(opt => `
+            <button onclick="answerQuiz('${opt.id}')" class="btn-bounce bg-white hover:bg-orange-100 border-2 border-orange-300 rounded-2xl p-4 text-sm sm:text-base font-extrabold text-[#5D4037]">
+              ${q.mode === 'lontaraToIndo' ? `${opt.icon || '📘'} ${opt.indo}` : `${opt.bugis} <span class="lontara-text text-[#F57C00] ml-1">(${opt.lontara})</span>`}
+            </button>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function answerQuiz(chosenId) {
+      const q = quizState.questions[quizState.index];
+      if (!q) return;
+      if (chosenId === q.target.id) {
+        quizState.score += Math.round(100 / quizState.questions.length);
+        showToast('Benar! Hebat sekali!', '🎉');
+        speakBugis(q.target.bugis);
+      } else {
+        showToast(`Kurang tepat. Jawaban benar: ${q.target.indo} (${q.target.bugis})`, '💡');
+      }
+      quizState.index++;
+      setTimeout(renderQuizQuestion, 350);
+    }
+
+    // Progres Belajar Murid
+    function updateHomeStudentBadge() {
+      const badge = document.getElementById('homeStudentNameBadge');
+      if (badge) badge.textContent = `${appState.studentName} (${appState.studentClass})`;
+    }
+
+    function saveStudentIdentity() {
+      const name = document.getElementById('studentNameInput')?.value.trim();
+      const cls = document.getElementById('studentClassInput')?.value;
+      if (name) appState.studentName = name;
+      if (cls) appState.studentClass = cls;
+      saveAppState();
+      updateHomeStudentBadge();
+      showToast('Identitas murid disimpan!', '✅');
+    }
+
+    function renderProgressPage() {
+      const nInp = document.getElementById('studentNameInput');
+      const cInp = document.getElementById('studentClassInput');
+      if (nInp) nInp.value = appState.studentName || '';
+      if (cInp) cInp.value = appState.studentClass || 'Kelas 3 SD';
+
+      const wEl = document.getElementById('statWritingCount');
+      const qEl = document.getElementById('statQuizBest');
+      const gEl = document.getElementById('statGameCount');
+      const mEl = document.getElementById('statMateriCount');
+      if (wEl) wEl.textContent = String(appState.writingCompleted || 0);
+      if (qEl) qEl.textContent = String(appState.quizBestScore || 0);
+      if (gEl) gEl.textContent = String(appState.gamesCompleted || 0);
+      if (mEl) mEl.textContent = `${(appState.materiRead || []).length} / 9`;
+
+      const percent = Math.min(100, Math.round(
+        ((appState.materiRead || []).length / 9) * 35 +
+        Math.min(1, (appState.writingCompleted || 0) / 3) * 20 +
+        Math.min(1, (appState.gamesCompleted || 0) / 2) * 20 +
+        ((appState.quizBestScore || 0) / 100) * 25
+      ));
+      const pText = document.getElementById('masteryPercentText');
+      const pBar = document.getElementById('masteryProgressBar');
+      if (pText) pText.textContent = `${percent}%`;
+      if (pBar) pBar.style.width = `${percent}%`;
+
+      const badgesGrid = document.getElementById('badgesGrid');
+      if (badgesGrid) {
+        const badges = [
+          { title: 'Pembaca Pemula', icon: '📖', desc: 'Membaca minimal 3 bab materi', unlocked: (appState.materiRead || []).length >= 3 },
+          { title: 'Penulis Lontara', icon: '✍️', desc: 'Selesai 1+ latihan menulis', unlocked: (appState.writingCompleted || 0) >= 1 },
+          { title: 'Juara Permainan', icon: '🎮', desc: 'Selesai 1+ permainan mencocokkan', unlocked: (appState.gamesCompleted || 0) >= 1 },
+          { title: 'Bintang Kuis', icon: '🏆', desc: 'Meraih skor kuis minimal 70', unlocked: (appState.quizBestScore || 0) >= 70 }
+        ];
+        badgesGrid.innerHTML = badges.map(b => `
+          <div class="p-4 rounded-2xl border-2 text-center space-y-1 ${b.unlocked ? 'bg-amber-50 border-[#FFC107]' : 'bg-stone-100 border-stone-200 opacity-60'}">
+            <div class="text-3xl">${b.unlocked ? b.icon : '🔒'}</div>
+            <p class="font-extrabold text-sm text-[#5D4037]">${b.title}</p>
+            <p class="text-[11px] text-[#5D4037]/80">${b.desc}</p>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Mode Guru (Modal PIN & Tab)
+    function openTeacherLoginModal() {
+      if (isTeacherUnlocked) {
+        navigateTo('guru');
+        return;
+      }
+      const modal = document.getElementById('teacherPinModal');
+      const inp = document.getElementById('teacherPinInput');
+      if (modal) modal.classList.remove('hidden');
+      if (inp) { inp.value = ''; setTimeout(() => inp.focus(), 100); }
+    }
+
+    function closeTeacherLoginModal() {
+      document.getElementById('teacherPinModal')?.classList.add('hidden');
+    }
+
+    function verifyTeacherPin() {
+      const pin = (document.getElementById('teacherPinInput')?.value || '').trim();
+      if (pin === '1234') {
+        isTeacherUnlocked = true;
+        closeTeacherLoginModal();
+        showToast('Berhasil masuk ke Mode Guru!', '👩‍🏫');
+        navigateTo('guru');
+      } else {
+        showToast('PIN salah. Petunjuk PIN default: 1234', '⚠️');
+      }
+    }
+
+    function lockTeacherMode() {
+      isTeacherUnlocked = false;
+      showToast('Mode Guru dikunci.', '🔒');
+      navigateTo('beranda');
+    }
+
+    function openTeacherVocabShortcut() {
+      if (isTeacherUnlocked) {
+        navigateTo('guru');
+        switchGuruTab('vocab');
+      } else {
+        openTeacherLoginModal();
+      }
+    }
+
+    function switchGuruTab(tabKey) {
+      ['vocab', 'media', 'progress'].forEach(k => {
+        const content = document.getElementById('guruTabContent-' + k);
+        const btn = document.getElementById('guruTabBtn-' + k);
+        if (content) content.classList.toggle('hidden', k !== tabKey);
+        if (btn) {
+          if (k === tabKey) {
+            btn.className = 'btn-bounce bg-[#F57C00] text-white font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow';
+          } else {
+            btn.className = 'btn-bounce bg-white text-[#5D4037] font-extrabold px-4 py-2.5 rounded-xl text-xs sm:text-sm border border-orange-200';
+          }
+        }
+      });
+      if (tabKey === 'progress') updateGuruStudentSummary();
+      if (tabKey === 'vocab') renderGuruVocabTable();
+    }
+
+    /*****************************************************************
+     * 14. INISIALISASI SAAT HALAMAN DIMUAT
+     *****************************************************************/
+    // Pastikan seluruh fungsi yang dipanggil dari atribut HTML onclick tersedia secara global
+    window.navigateTo = navigateTo;
+    window.toggleDrawerMenu = toggleDrawerMenu;
+    window.updateSpeechRate = updateSpeechRate;
+    window.speakBugis = speakBugis;
+    window.openTeacherLoginModal = openTeacherLoginModal;
+    window.closeTeacherLoginModal = closeTeacherLoginModal;
+    window.verifyTeacherPin = verifyTeacherPin;
+    window.lockTeacherMode = lockTeacherMode;
+    window.openTeacherVocabShortcut = openTeacherVocabShortcut;
+    window.switchGuruTab = switchGuruTab;
+    window.openWritingWithText = openWritingWithText;
+    window.checkTemaActivityAnswer = checkTemaActivityAnswer;
+    window.nextTemaActivity = nextTemaActivity;
+    window.toggleIktp = toggleIktp;
+    window.renderMateriPage = renderMateriPage;
+    window.setLatinSample = setLatinSample;
+    window.convertLatinToLontaraUI = convertLatinToLontaraUI;
+    window.speakCurrentLatin = speakCurrentLatin;
+    window.clearLatinConverter = clearLatinConverter;
+    window.copyLontaraResult = copyLontaraResult;
+    window.appendLontaraChar = appendLontaraChar;
+    window.backspaceLontaraChar = backspaceLontaraChar;
+    window.clearLontaraVirtual = clearLontaraVirtual;
+    window.setLontaraSample = setLontaraSample;
+    window.convertLontaraToLatinUI = convertLontaraToLatinUI;
+    window.speakLatinFromLontara = speakLatinFromLontara;
+    window.filterKamus = filterKamus;
+    window.changeWritingGuide = changeWritingGuide;
+    window.setPenColor = setPenColor;
+    window.setPenSize = setPenSize;
+    window.undoCanvasStroke = undoCanvasStroke;
+    window.clearWritingCanvas = clearWritingCanvas;
+    window.speakWritingTarget = speakWritingTarget;
+    window.finishWritingExercise = finishWritingExercise;
+    window.startNewMatchingGame = startNewMatchingGame;
+    window.selectGameCard = selectGameCard;
+    window.startNewQuiz = startNewQuiz;
+    window.answerQuiz = answerQuiz;
+    window.saveStudentIdentity = saveStudentIdentity;
+    window.appendEditorLontara = appendEditorLontara;
+    window.backspaceEditorLontara = backspaceEditorLontara;
+    window.clearEditorLontara = clearEditorLontara;
+    window.autoFillLontaraInEditor = autoFillLontaraInEditor;
+    window.handleVocabImageUpload = handleVocabImageUpload;
+    window.clearVocabEditorImage = clearVocabEditorImage;
+    window.resetVocabEditorForm = resetVocabEditorForm;
+    window.saveVocabEntryFromGuru = saveVocabEntryFromGuru;
+    window.editVocabById = editVocabById;
+    window.deleteVocabById = deleteVocabById;
+    window.resetAllVocabToDefault = resetAllVocabToDefault;
+    window.renderGuruVocabTable = renderGuruVocabTable;
+    window.handleBannerUpload = handleBannerUpload;
+    window.resetBannerPhoto = resetBannerPhoto;
+    window.handleDevPhotoUpload = handleDevPhotoUpload;
+    window.resetDevPhoto = resetDevPhoto;
+    window.resetStudentProgressData = resetStudentProgressData;
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAppState();
+      renderHomeAndDrawerMenus();
+      applySavedImagesToUI();
+      updateHomeStudentBadge();
+      renderVirtualKeyboards();
+      renderGuruMiniKeyboard();
+      syncAllVocabularyViews();
+      initWritingCanvas();
+      renderIktpList();
+      const wBadge = document.getElementById('writingCountBadge');
+      if (wBadge) wBadge.textContent = appState.writingCompleted || 0;
+      const gRate = document.getElementById('globalSpeechRate');
+      if (gRate) gRate.value = String(appState.speechRate || 0.9);
+    });
+  </script>
+</body>
+</html>
